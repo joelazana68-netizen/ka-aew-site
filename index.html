@@ -20,12 +20,25 @@
 <script src="config.js"></script><script src="app.js"></script>
 <script>
 track('index', 'View');
+const MSGS = {
+  invalid_input: 'Pakisuri ang pangalan at email mo.',
+  too_many: 'Masyadong maraming subok. Subukan ulit mamaya.',
+  blocked: 'Hindi naipadala. Paki-refresh ang page at subukan ulit.',
+  network: 'Walang koneksyon sa server. Subukan ulit.'
+};
 $('#f').onsubmit = async e => {
   e.preventDefault();
-  const f = e.target, b = $('#btn'); b.disabled = true; b.textContent = 'Sending...';
+  const f = e.target, b = $('#btn'), m = $('#msg');
+  m.textContent = ''; m.style.color = 'var(--red)';
+  b.disabled = true; b.textContent = 'Sending...';
   const r = await api('lead', { firstname: f.firstname.value, email: f.email.value, website: f.website.value });
-  if (r.ok) { location.href = 'thanks.html'; return; }
-  $('#msg').textContent = r.error === 'invalid_input' ? 'Pakisuri ang pangalan at email mo.' : 'May problema. Subukan ulit.';
+  if (r.ok && !r.existing) { location.href = 'thanks.html'; return; }
+  if (r.ok && r.existing) {
+    m.style.color = 'var(--blue)';
+    m.textContent = 'Naka-register na ang email na ito. Check mo ang inbox (pati Spam/Promotions) para sa free e-book. Kung wala, gumamit ng ibang email o i-message si Sir Joel.';
+  } else {
+    m.textContent = MSGS[r.error] || 'May problema. Subukan ulit.';
+  }
   b.disabled = false; b.textContent = 'SEND ME THE FREE COPY';
 };
 </script></body></html>
