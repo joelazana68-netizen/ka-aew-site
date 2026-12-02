@@ -7,9 +7,10 @@
 </head><body>
 <div class="card narrow" id="login">
   <h1>Ka-AEW Learning Hub</h1>
-  <p style="text-align:center">Ilagay ang email na ginamit mo sa pagbili ng e-book.</p>
+  <p style="text-align:center">Ilagay ang email na ginamit mo sa pagbili at ang Access Code na ipinadala sa iyong email.</p>
   <form id="vf">
     <input name="email" type="email" placeholder="Email Address" required maxlength="120">
+    <input name="code" placeholder="Access Code" required maxlength="20" autocomplete="off">
     <button class="btn" id="vb">OPEN LEARNING HUB</button>
   </form>
   <div id="msg" style="color:var(--red)"></div>
@@ -21,10 +22,11 @@ track('vault', 'View');
 $('#vf').onsubmit = async e => {
   e.preventDefault();
   const b = $('#vb'); b.disabled = true; b.textContent = 'Checking...';
-  const r = await api('vault', { email: e.target.email.value });
+  const r = await api('vault', { email: e.target.email.value, code: e.target.code.value });
   b.disabled = false; b.textContent = 'OPEN LEARNING HUB';
   if (!r.ok) {
-    $('#msg').textContent = r.error === 'not_found' ? 'Hindi nahanap ang email na ito sa listahan ng mga bumili.'
+    $('#msg').textContent = r.error === 'bad_login' ? 'Mali ang email o Access Code.'
+      : r.error === 'no_code' ? 'Wala pang Access Code ang account mo. I-message si Sir Joel sa Messenger.'
       : r.error === 'too_many' ? 'Masyadong maraming subok. Subukan ulit mamaya.' : 'May problema. Subukan ulit.';
     return;
   }
