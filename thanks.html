@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success! | Ka-AEW PH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="card">
+  <h1 style="text-align:left;font-size:38px">Success!</h1>
+  <h2 style="color:var(--red)">Salamat sa tiwala at sa pag-sign up</h2>
+  <p>Ipinadala ko na sa email mo ang pinangako kong e-book. Pero bago mo i-check ’yan, pag-usapan muna natin ang realidad:</p>
+  <p>Alam kong bugbog ka na sa field. Galing ka sa init, ulan, at putikan, tapos pag-uwi mo, laptop at lukot na notebook pa rin ang kaharap mo imbis na pahinga at pamilya.</p>
+  <p>Hindi mo kailangang magtiis habambuhay sa “double-work.” Oras na para mag-level up, Ka-AEW. Panoorin mo ang maikling video sa ibaba.</p>
+  <p style="text-align:center;margin:30px 0"><a id="bp" href="blueprint.html" style="font-size:22px;font-weight:800">👉 CLICK HERE TO READ THE BLUEPRINT</a></p>
+  <div id="vid"></div>
+  <p class="muted" style="text-align:center;margin-top:30px">© 2026 Ka-AEW PH. All rights reserved.</p>
+</div>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+track('thanks', 'View');
+$('#bp').onclick = () => track('thanks', 'Click Blueprint Link');
+const v = videoBox(K.THANKS_VIDEO); if (v) $('#vid').append(v);
+</script></body></html>

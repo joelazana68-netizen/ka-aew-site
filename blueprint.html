@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-and-Done System | Ka-AEW PH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="card">
+  <h1>Gusto mo bang matapos ang report habang nasa farm pa lang? Para pag-uwi mo, PAHIKAT KA NA LANG.</h1>
+  <div id="vid"></div>
+  <div class="price"><s>₱800</s><b>₱500</b><span>LIMITED INTRODUCTORY OFFER!</span></div>
+  <a class="btn green" id="cta" target="_blank" rel="noopener">GET THE EBOOK VIA MESSENGER</a>
+
+  <h2 style="margin-top:40px">Customer Reviews ⭐</h2>
+  <div id="reviews">Loading reviews...</div>
+
+  <h2 style="margin-top:40px">Mga Madalas Itanong</h2>
+  <div id="faq">Loading...</div>
+
+  <h2 style="margin-top:40px">Iwanan ang iyong Feedback</h2>
+  <form id="ff">
+    <input name="name" placeholder="Pangalan (Optional)" maxlength="60">
+    <select name="rating"><option value="5">⭐⭐⭐⭐⭐ Napakaganda!</option><option value="4">⭐⭐⭐⭐ Maganda</option><option value="3">⭐⭐⭐ Ok lang</option></select>
+    <textarea name="comments" rows="3" maxlength="600" placeholder="Ano ang masasabi mo sa e-book?" required></textarea>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="fb">SUBMIT REVIEW</button>
+  </form>
+  <div id="msg" style="color:green"></div>
+</div>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+track('blueprint', 'View');
+$('#cta').href = K.MESSENGER;
+$('#cta').onclick = () => track('blueprint', 'Click Messenger');
+const v = videoBox(K.SALES_VIDEO); if (v) $('#vid').append(v);
+initChat();
+
+api('feedbacks').then(r => {
+  const box = $('#reviews'); box.textContent = '';
+  if (!r.ok || !r.feedbacks.length) { box.textContent = 'Wala pang reviews.'; return; }
+  r.feedbacks.forEach(x => {
+    const d = el('div', '', 'review');
+    d.append(el('strong', x.name + ' ' + '⭐'.repeat(x.rating)), el('p', x.comment));
+    box.append(d);
+  });
+});
+
+api('faq').then(r => {
+  const box = $('#faq'); box.textContent = '';
+  if (!r.ok || !r.faq.length) { box.textContent = 'Wala pang FAQ.'; return; }
+  r.faq.forEach(x => {
+    const d = el('details'); d.append(el('summary', x.question), el('p', x.answer));
+    const vf = ytFrame(x.video, 'chatvid'); if (vf) d.append(vf);
+    box.append(d);
+  });
+});
+
+$('#ff').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, b = $('#fb'); b.disabled = true; b.textContent = 'Sending...';
+  const r = await api('feedback', { name: f.name.value, rating: f.rating.value, comments: f.comments.value, website: f.website.value, cid: cid() });
+  $('#msg').textContent = r.ok ? 'Salamat sa feedback mo! Lalabas ito pagkatapos ma-review.' : 'Hindi naipadala. Subukan ulit mamaya.';
+  if (r.ok) f.reset();
+  b.disabled = false; b.textContent = 'SUBMIT REVIEW';
+};
+</script></body></html>

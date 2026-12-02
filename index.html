@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Stop Re-Typing Your Day | Ka-AEW PH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="card narrow">
+  <h1>“How to Stop Re-Typing Your Day”</h1>
+  <h2 style="color:var(--red);font-size:17px;text-align:center">Yes Joel, send me a FREE copy.</h2>
+  <form id="f">
+    <input name="firstname" placeholder="First Name" required maxlength="60" autocomplete="given-name">
+    <input name="email" type="email" placeholder="Email Address" required maxlength="120" autocomplete="email">
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="btn">SEND ME THE FREE COPY</button>
+  </form>
+  <div id="msg" style="color:var(--red)"></div>
+  <p class="muted" style="margin-top:16px">🔒 Hindi ibabahagi ang iyong impormasyon. Sa pag-sign up, makakatanggap ka rin ng email tips kung paano maging Ka-AEW (isang email bawat dalawang araw).</p>
+</div>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+track('index', 'View');
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, b = $('#btn'); b.disabled = true; b.textContent = 'Sending...';
+  const r = await api('lead', { firstname: f.firstname.value, email: f.email.value, website: f.website.value });
+  if (r.ok) { location.href = 'thanks.html'; return; }
+  $('#msg').textContent = r.error === 'invalid_input' ? 'Pakisuri ang pangalan at email mo.' : 'May problema. Subukan ulit.';
+  b.disabled = false; b.textContent = 'SEND ME THE FREE COPY';
+};
+</script></body></html>

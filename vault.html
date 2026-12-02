@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Hub | Ka-AEW PH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="card narrow" id="login">
+  <h1>Ka-AEW Learning Hub</h1>
+  <p style="text-align:center">Ilagay ang email na ginamit mo sa pagbili ng e-book.</p>
+  <form id="vf">
+    <input name="email" type="email" placeholder="Email Address" required maxlength="120">
+    <button class="btn" id="vb">OPEN LEARNING HUB</button>
+  </form>
+  <div id="msg" style="color:var(--red)"></div>
+</div>
+<div class="card" id="hub" style="display:none"><h1>Video Learning Center</h1><div id="list"></div></div>
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+track('vault', 'View');
+$('#vf').onsubmit = async e => {
+  e.preventDefault();
+  const b = $('#vb'); b.disabled = true; b.textContent = 'Checking...';
+  const r = await api('vault', { email: e.target.email.value });
+  b.disabled = false; b.textContent = 'OPEN LEARNING HUB';
+  if (!r.ok) {
+    $('#msg').textContent = r.error === 'not_found' ? 'Hindi nahanap ang email na ito sa listahan ng mga bumili.'
+      : r.error === 'too_many' ? 'Masyadong maraming subok. Subukan ulit mamaya.' : 'May problema. Subukan ulit.';
+    return;
+  }
+  $('#login').style.display = 'none'; $('#hub').style.display = 'block';
+  const list = $('#list'); let cat = '';
+  r.tutorials.forEach(t => {
+    if (t.category !== cat) { cat = t.category; list.append(el('h2', cat)); }
+    const d = el('div', '', 'tut');
+    d.append(el('strong', t.title), el('p', t.description));
+    const v = videoBox(t.video); if (v) d.append(v);
+    const fu = String(t.fileIds).indexOf('http') === 0 ? t.fileIds : '';
+    if (fu) { const a = el('a', '📂 Download / View File'); a.href = fu; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }
+    list.append(d);
+  });
+};
+</script></body></html>
