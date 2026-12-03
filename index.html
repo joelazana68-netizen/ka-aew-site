@@ -168,6 +168,7 @@
 <script>
 // Naka-sign up na dati? Diretso sa setup page (naaalala doon ang huling step). ?new=1 = gusto ng ibang email.
 try { if (localStorage.getItem('ke') && !/[?&]new=1/.test(location.search)) { location.replace('setup.html'); } } catch (x) {}
+try { const pe = sessionStorage.getItem('pe'); if (pe) { $('#em').value = pe; sessionStorage.removeItem('pe'); } } catch (x) {}
 track('index', 'View');
 // Kukunin ang video settings sa Google Sheet. Kung bumagal o pumalya, config.js ang gagamitin para hindi mawala ang video.
 const waitContent = () => Promise.race([

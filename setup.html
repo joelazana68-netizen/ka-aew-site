@@ -412,10 +412,22 @@ function askEmail(msg) {
   app.append(st, say, f);
 }
 
+function backToSignup() {
+  run++; stopSpeak();
+  try { sessionStorage.setItem('pe', email); } catch (e) {}
+  try { ['kn', 'ke', 'ks'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  const go = () => { location.replace('index.html?new=1'); };
+  const app = $('#app'); app.textContent = '';
+  const st = el('div', '', 'stage solo'), ch = el('div', '', 'char wave'); ch.innerHTML = AVATAR; st.append(ch); walkIn(ch);
+  const say = el('div', '', 'say'); say.append(el('small', NAME + ' • AI Assistant'), el('p', 'Hindi ko po nakita ang email na iyan sa records namin. Ibabalik ko po kayo sa sign up para makapag-register. Sandali lang po!'));
+  const b = el('button', 'MAG-SIGN UP NA', 'btn'); b.type = 'button'; b.onclick = go;
+  app.append(st, say, b);
+  setTimeout(go, 3500);
+}
 function load() {
   if (!email) { askEmail(); return; }
   api('demo', { email }).then(r => {
-    if (!r.ok) { askEmail(r.error === 'not_found' ? 'Hindi ko po nakita ang email na iyan. Pakisubukan ulit, o mag-sign up muna sa unang page.' : r.error === 'too_many' ? 'Masyadong maraming subok. Subukan ulit mamaya.' : 'May problema po sa koneksyon. Subukan ulit.'); return; }
+    if (!r.ok) { if (r.error === 'not_found') { backToSignup(); return; } askEmail(r.error === 'too_many' ? 'Masyadong maraming subok. Subukan ulit mamaya.' : 'May problema po sa koneksyon. Subukan ulit.'); return; }
     if (!r.enabled) { location.replace('thanks.html'); return; }
     const first_ = D === null;
     D = r; build();
