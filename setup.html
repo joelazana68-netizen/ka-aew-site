@@ -206,6 +206,19 @@
   .cf{position:fixed;z-index:50;width:9px;height:13px;border-radius:2px;pointer-events:none;animation:cf 1.15s cubic-bezier(.15,.7,.35,1) forwards}
   @keyframes cf{to{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) rotateX(720deg)}}
   @media(prefers-reduced-motion:reduce){#app.tf>*,#app.tf>.stage,#app.tf>.say,.scr.in>div,#fin.press{animation:none!important}.char,.phone{rotate:none;translate:none}}
+  /* ===== v5: video kada hakbang (tab "Step Videos") ===== */
+  .svid{margin:14px 0 6px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #e6ecf1;box-shadow:0 10px 24px rgba(0,40,70,.12)}
+  .svid .vh{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:800;color:#0b3a5e;font-size:14px}
+  .svid .vh i{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:#e32d2d;border-radius:999px;padding:2px 8px}
+  .svid .vt{position:relative;aspect-ratio:16/9;background:#0b2a44 center/cover no-repeat;cursor:pointer}
+  .svid.tall .vt{aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:min(100%,calc(78vh*9/16))}
+  .svid .vt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,55,0) 40%,rgba(0,30,55,.55))}
+  .svid .vt b{position:absolute;z-index:1;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:#e32d2d;box-shadow:0 0 0 7px rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.35);transition:transform .15s}
+  .svid .vt b::before{content:"";position:absolute;left:26px;top:19px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+  .svid .vt:hover b{transform:scale(1.08)}
+  .svid .vt:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+  .svid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+  .svid .vc{padding:9px 12px 11px;font-size:13px;color:#4a5a6a;font-weight:600}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
@@ -356,7 +369,7 @@ function build() {
         qrp.append(tip('Isang phone lang ang gamit? I-save ang larawan sa gallery. Kung may Import o gallery button ang scanner ng app mo, doon piliin ang larawan. Kung wala, gamitin ang \"I-type / Copy\".'), tip('Demo account ito para sa practice lang. Huwag maglagay ng totoong data.'));
         const tabs = el('div', '', 'tabs'), b1 = el('button', 'I-type / Copy'), b2 = el('button', 'Gamit ang QR code');
         b1.type = b2.type = 'button';
-        const set = (on, go) => { qrMode = on; b1.className = on ? '' : 'on'; b2.className = on ? 'on' : ''; typed.style.display = on ? 'none' : ''; qrp.style.display = on ? '' : 'none'; if (go) { track('setup', on ? 'QR tab' : 'Type tab'); play(); } };
+        const set = (on, go) => { qrMode = on; b1.className = on ? '' : 'on'; b2.className = on ? 'on' : ''; typed.style.display = on ? 'none' : ''; qrp.style.display = on ? '' : 'none'; if (go) { track('setup', on ? 'QR tab' : 'Type tab'); refreshVid(); play(); } };
         b1.onclick = () => set(false, true); b2.onclick = () => set(true, true);
         tabs.append(b1, b2); set(qrMode, false);
         return [tabs, typed, qrp];
@@ -498,6 +511,34 @@ function burst(x, y, n, rain) {
     document.body.append(c); setTimeout(() => c.remove(), 3500);
   }
 }
+/* ---------- VIDEO KADA HAKBANG (tab "Step Videos" sa Google Sheet) ---------- */
+function vidKey() {
+  const s = S[step], v = (D && D.videos) || {};
+  if (!s) return '';
+  return (s.key === 'step2' && qrMode && v.step2qr) ? 'step2qr' : (s.key || '');
+}
+function refreshVid() {
+  const box = $('#svid'); if (!box) return;
+  box.textContent = ''; box.className = '';
+  const k = vidKey(), v = ((D && D.videos) || {})[k];
+  if (!v || !(v.yt || v.drive)) return;
+  const card = el('div', '', 'svid' + (v.vertical ? ' tall' : ''));
+  const head = el('div', '📺 Panoorin ang video ng hakbang na ito', 'vh'); head.append(el('i', 'VIDEO'));
+  const th = el('div', '', 'vt'); th.setAttribute('role', 'button'); th.tabIndex = 0; th.setAttribute('aria-label', 'I-play ang video');
+  th.style.backgroundImage = 'url(' + (v.yt ? 'https://img.youtube.com/vi/' + v.yt + '/hqdefault.jpg' : 'https://drive.google.com/thumbnail?id=' + v.drive + '&sz=w800') + ')';
+  th.append(el('b'));
+  const go = () => {
+    run++; stopSpeak(); track('setup', 'Video ' + k);     // ititigil ang animation at boses habang nanonood
+    const f = document.createElement('iframe');
+    f.src = v.yt ? 'https://www.youtube.com/embed/' + v.yt + '?autoplay=1&rel=0&playsinline=1' : 'https://drive.google.com/file/d/' + v.drive + '/preview';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    th.textContent = ''; th.onclick = null; th.removeAttribute('role'); th.removeAttribute('tabindex'); th.style.cursor = 'default'; th.append(f);
+  };
+  th.onclick = go; th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  card.append(head, th);
+  if (v.caption) card.append(el('div', v.caption, 'vc'));
+  box.append(card);
+}
 function render() {
   run++; saveStep(); stopSpeak();
   const dir = step >= prevStep ? 1 : -1; prevStep = step;
@@ -523,7 +564,9 @@ function render() {
     say.append(vb);
   }
   say.append(hint);
-  app.append(st, say, el('h2', s.title, 'st'));
+  const sv = el('div'); sv.id = 'svid';
+  app.append(st, say, sv, el('h2', s.title, 'st'));
+  refreshVid();
   clearTimeout(idleT); idleT = setTimeout(() => { const hh = $('#hint'), c = $('#char'); if (hh) { hh.style.display = 'block'; if (CAN && V && AU.paused) speak(hh.textContent); } if (c && !s.mode) { c.classList.add('wave'); setTimeout(() => c.classList.remove('wave'), 3500); } }, 30000);
   s.body().forEach(n => app.append(n));
   if (s.scenes) app.append(tip('Maaaring bahagyang iba ang itsura ng app sa phone mo. Sundan ang mga salita sa itaas kung hindi magkapareho.'));
