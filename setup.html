@@ -7,10 +7,10 @@
 <style>
   :root{--g:#2f7d4f;--gd:#256640}
   body{background:linear-gradient(180deg,#dcecf7 0%,#f1f5ea 55%,#f6ecd0 100%);min-height:100vh;padding:12px}
-  .wrap{max-width:560px;margin:0 auto}
+  .wrap{max-width:560px;margin:0 auto;padding-bottom:84px}
   .panel{background:#fffdf7;border-radius:22px;padding:18px 18px 24px;box-shadow:0 18px 50px rgba(0,74,128,.16)}
   .bar{display:flex;gap:5px;margin:0 0 12px}
-  .bar i{flex:1;height:7px;border-radius:4px;background:#d5dde5;transition:background .3s}
+  .bar i{flex:1;height:9px;border-radius:4px;background:#d5dde5;transition:background .3s}
   .bar i.on{background:var(--g)}
   .cnt{font-size:13px;font-weight:700;color:#667585;margin:0 0 6px}
 
@@ -29,7 +29,7 @@
   .char.talk #mouth{animation:tk .22s ease-in-out infinite alternate}
   @keyframes tk{from{transform:scaleY(.4)}to{transform:scaleY(1.7)}}
 
-  .phone{position:relative;flex:0 0 188px;width:188px;height:330px;background:#1b2530;border-radius:26px;padding:10px 7px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+  .phone{position:relative;flex:0 0 188px;width:188px;height:400px;background:#1b2530;border-radius:26px;padding:10px 7px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
   .phone::before{content:"";position:absolute;top:4px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:3px;background:#3b4856}
   .scr{height:100%;background:#fff;border-radius:16px;overflow:hidden;font-size:12px;color:#1a202c;position:relative}
   .scr.in>div{animation:fi .35s ease}
@@ -52,6 +52,34 @@
   @keyframes ld{from{width:0}to{width:100%}}
   .ok{margin:70px 12px 0;text-align:center;font-weight:800;font-size:15px;color:#256640}
   .q{padding:14px 10px 4px;font-weight:700}
+  .gp{padding:16px 12px;background:#fff;height:100%}
+  .gph{font-size:15px;font-weight:600;color:#444;margin-bottom:16px}
+  .gpl{color:#0b57d0;font-size:11px;font-weight:600}
+  .gpt{font-size:25px;line-height:1.1;margin:2px 0 14px}
+  .gpr{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:600}
+  .gpr small{display:block;color:#188038;font-weight:600;font-size:10px}
+  .lg{width:36px;height:36px;flex:0 0 36px;background:#fff;border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:5px}
+  .lg.big{width:64px;height:64px;flex-basis:64px;background:none;box-shadow:none;padding:0}
+  .lg svg{width:100%;height:100%;display:block}
+  .gpi{padding:12px;border-radius:22px;background:#0b57d0;color:#fff;text-align:center;font-weight:700}
+  .gpb2{display:flex;gap:6px}
+  .gpb2 span{flex:1;padding:10px 0;border-radius:20px;text-align:center;font-weight:700}
+  .gpo{background:#e6e6e6;color:#999}.gpc{border:1px solid #bbb;color:#0b57d0}
+  .ring{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:3px solid #0b57d0;border-right-color:#cfe0fb;display:flex;align-items:center;justify-content:center;animation:spn 1.2s linear infinite}
+  .ring .lg{width:28px;height:28px;flex-basis:28px;padding:3px;box-shadow:none;animation:spn 1.2s linear infinite reverse}
+  @keyframes spn{to{transform:rotate(360deg)}}
+  .ins{padding:16px 12px;background:#f1f1f5;height:100%}
+  .insd{font-size:17px;margin:16px 0}
+  .insb{display:flex;gap:8px}
+  .insb span{flex:1;padding:13px 0;border-radius:24px;text-align:center;font-weight:700}
+  .mo{background:#dde2fb;color:#3d5afe}.op{background:#4a6cff;color:#fff}
+  .wl{padding:78px 16px 0;height:100%;background:#fff}
+  .wh{font-size:23px;font-weight:600;color:#1f3a4a;line-height:1.15;margin:12px 0 16px}
+  .wq,.wb{padding:12px 6px;border-radius:24px;text-align:center;font-weight:600;margin-bottom:9px;font-size:11px}
+  .wq{background:#3b9ccf;color:#fff}.wb{border:1px solid #dde3e8;color:#3b9ccf}
+  .wf{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;color:#667585}
+  .wf b{color:#1a202c;font-weight:600}.wf u{color:#3b9ccf;text-decoration:none;font-weight:700}
+  .gpi.hit,.op.hit,.wb.hit{box-shadow:0 0 0 3px #ffd34d;filter:brightness(1.12)}
 
   #fin{position:absolute;z-index:5;left:80%;top:105%;font-size:34px;line-height:1;transform:translate(-50%,-8%);transition:left 1s cubic-bezier(.4,.1,.2,1),top 1s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));pointer-events:none}
   #rip{position:absolute;z-index:4;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #ffb400;opacity:0;pointer-events:none}
@@ -75,7 +103,7 @@
   .nav .nx:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
   .nav .bk,.nav .rp{flex:0 0 28%;background:#fff;border:2px solid #cfd9e2;color:#25506f}
   .tip{background:#fff8e1;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
-  @media(max-width:400px){.char{flex-basis:104px;width:104px}.phone{flex-basis:176px;width:176px;height:316px}}
+  @media(max-width:400px){.char{flex-basis:104px;width:104px}.phone{flex-basis:176px;width:176px;height:376px}}
   @media(prefers-reduced-motion:reduce){.char svg,.char.wave #arm,.char.cheer svg{animation:none}}
 </style>
 </head><body>
@@ -121,30 +149,35 @@ function link(text, href, cls) { const a = el('a', text, cls || 'btn green'); a.
 /* ---------- mga screen ng pekeng phone ---------- */
 const btn = (t, tg) => mk('div', 'pb', t, tg);
 const bar = t => mk('div', 'ab', t);
-const store = m => kids(mk('div'), bar('Google Play'),
-  kids(mk('div', 'row'), mk('div', 'ic', 'K'), kids(mk('div'), mk('b', '', 'KoboCollect'), mk('small', '', 'Libre • Android'))),
-  m === 'load' ? kids(mk('div', 'pr'), mk('i')) : btn(m === 'open' ? 'Open' : 'Install', true));
+const LOGO = '<svg viewBox="0 0 40 40"><rect x="6" y="3" width="26" height="34" rx="9" fill="none" stroke="#3aa6ff" stroke-width="6"/><path d="M14 20l6 6 13-15" stroke="#3aa6ff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const logo = c => { const d = mk('div', c || 'lg'); d.innerHTML = LOGO; return d; };
+const gp = (...rows) => kids(mk('div', 'gp'), mk('div', 'gph', 'Google Play'), mk('div', 'gpl', 'KoboToolbox'), mk('div', 'gpt', 'KoboCollect'), ...rows);
+const gpInstall = () => gp(kids(mk('div', 'gpr'), logo(), mk('span', '', '4.2 ★'), mk('span', '', '5M+')), mk('div', 'gpi', 'Install', true));
+const gpWait = txt => gp(kids(mk('div', 'gpr'), kids(mk('div', 'ring'), logo()), kids(mk('div'), mk('b', '', txt), mk('small', '', '✓ Verified by Play Protect'))), kids(mk('div', 'gpb2'), mk('span', 'gpo', 'Open'), mk('span', 'gpc', 'Cancel')));
+const installed = () => kids(mk('div', 'ins'), kids(mk('div', 'row'), logo(), kids(mk('div'), mk('b', '', 'KoboCollect'), mk('small', '', 'From "Google Play Store"'))), mk('div', 'insd', 'Installation completed'), kids(mk('div', 'insb'), mk('span', 'mo', 'More apps'), mk('span', 'op', 'Open', true)));
+const welcome = () => kids(mk('div', 'wl'), logo('lg big'), mk('div', 'wh', 'Collect data anywhere'), mk('div', 'wq', 'Configure with QR code'), mk('div', 'wb', '✎ Manually enter project details', true),
+  kids(mk('div', 'wf'), mk('div', '', 'KoboCollect v2026.3.5.kobo'), kids(mk('div'), mk('b', '', 'Don’t have a project yet? '), mk('u', '', 'Try a demo'))));
 const menu = sel => { const d = kids(mk('div'), bar('KoboCollect')); ['Fill Blank Form', 'Edit Saved Form', 'Send Finalized Form', 'Get Blank Form', 'Delete Saved Form'].forEach(n => d.append(mk('div', 'mi', n, n === sel))); return d; };
 const list = (title, o) => { const d = kids(mk('div'), bar(title)); const r = mk('div', 'mi row'); r.style.gap = '8px';
   r.append(mk('span', 'cb' + (o.on ? ' on' : ''), o.on ? '✓' : '', o.chk), mk('span', '', o.name || (D.form_name || 'Ka-AEW Practice: Farm Visit'))); d.append(r); if (o.btn) d.append(btn(o.btn, true)); return d; };
 const pick = () => kids(mk('div'), bar('Fill Blank Form'), mk('div', 'mi', D.form_name || 'Ka-AEW Practice: Farm Visit', true));
 const field = (l, v) => kids(mk('div', 'fd'), mk('small', '', l), mk('b', '', v));
-const login = ok => { const d = kids(mk('div'), bar('Configure manually'), field('Server URL', D.server || 'https://kc.kobotoolbox.org'), field('Username', D.username || 'username'), field('Password', '••••••••')); if (ok) d.append(btn('OK', true)); return d; };
+const login = ok => { const d = kids(mk('div'), bar('Project details'), field('Server URL', D.server || 'https://kc.kobotoolbox.org'), field('Username', D.username || 'username'), field('Password', '••••••••')); if (ok) d.append(btn('OK', true)); return d; };
 const done = t => kids(mk('div'), bar('KoboCollect'), mk('div', 'ok', '✓ ' + t));
 const sc = (say, screen) => ({ say, screen });
 
 function build() {
   const form = D.form_name || 'Ka-AEW Practice: Farm Visit';
   S = [
-    { title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ako ang magtuturo sa inyo, hakbang-hakbang. Tuturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
+    { title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ituturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
       body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('5 hakbang lang: Install, Login, Kunin ang Form, Sagutan, Send.')); return n; } },
     { title: 'Step 1: I-install ang KoboCollect', say: 'Panoorin ninyo ang daliri ko. Doon po tayo magta-tap.',
-      scenes: [sc('I-tap ang berdeng Install button.', () => store('install')), sc('Hintayin lang na matapos ang pag-install.', () => store('load')), sc('Kapag tapos na, i-tap ang Open.', () => store('open'))],
-      body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang Install.', 'Pagkatapos, i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Hindi lumabas? Sa Play Store, i-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
+      scenes: [sc('Sa Play Store, i-tap ang asul na Install button.', gpInstall), sc('Lalabas ang “Pending…”. Hintayin lang.', () => gpWait('Pending…')), sc('Nagda-download na (mga 16 MB). Hintayin hanggang matapos.', () => gpWait('38% of 16.30 MB')), sc('Lalabas ang “Installation completed”. I-tap ang Open.', installed)],
+      body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang asul na Install. Hintayin ang Pending at download (mga 16 MB).', 'Kapag lumabas ang "Installation completed", i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Iba-iba ang itsura ng "Installation completed" depende sa brand ng phone. Kung wala, i-tap lang ang Open sa Play Store. Hindi lumabas? I-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
     { title: 'Step 2: Ilagay ang Login', say: 'Ngayon, ikokonekta natin ang app sa demo account.',
-      scenes: [sc('Sa unang screen, i-tap ang Configure manually.', () => { const d = kids(mk('div'), bar('KoboCollect'), mk('div', 'q', 'Add project'), btn('Scan QR code'), btn('Configure manually', true)); return d; }),
+      scenes: [sc('Sa unang screen, i-tap ang “Manually enter project details”. Huwag ang “Try a demo”.', welcome),
         sc('Ilagay ang Server URL, Username at Password. Pwedeng i-Copy sa ibaba!', () => login(false)), sc('Tapos, i-tap ang OK.', () => login(true))],
-      body: () => [steps(['Buksan ang KoboCollect. I-tap ang Add project (o ang Settings), tapos Configure manually.', 'I-paste ang Server URL, Username at Password sa ibaba.', 'Pindutin ang OK o Save. Kapag walang lumabas na Error, successful ka.']),
+      body: () => [steps(['Buksan ang KoboCollect. I-tap ang "Manually enter project details" (huwag ang "Try a demo").', 'I-paste ang Server URL, Username at Password sa ibaba.', 'Pindutin ang OK o Save. Kapag walang lumabas na Error, successful ka.']),
         copyRow('Server URL', D.server || 'https://kc.kobotoolbox.org'), copyRow('Username', D.username), copyRow('Password', D.password),
         tip('Demo account ito para sa practice lang. Huwag maglagay ng totoong data.')] },
     { title: 'Step 3: Kunin ang Demo Form', say: 'Ito ang "catching the flying form". Kailangan pa ng internet dito.',
@@ -193,7 +226,7 @@ async function play() {
       if (t) {
         pointAt(t); await sleep(1500); if (id !== run) return;
         rip.className = ''; void rip.offsetWidth; rip.className = 'go'; t.classList.add('hit'); await sleep(900);
-      } else await sleep(2200);
+      } else { $('#arm').style.transform = 'rotate(20deg)'; await sleep(2200); }
     }
     if (id !== run) return;
     fin.style.left = '80%'; fin.style.top = '105%'; await sleep(1400);
@@ -204,7 +237,7 @@ async function play() {
 function render() {
   run++;
   const s = S[step], app = $('#app'); app.textContent = '';
-  const bar_ = el('div', '', 'bar'); S.forEach((x, i) => bar_.append(el('i', '', i <= step ? 'on' : '')));
+  const bar_ = el('div', '', 'bar'); S.forEach((x, i) => { const d = el('i', '', i <= step ? 'on' : ''); if (i < step) { d.style.cursor = 'pointer'; d.title = 'Balik dito'; d.onclick = () => { step = i; render(); window.scrollTo(0, 0); }; } bar_.append(d); });
   app.append(bar_, el('div', 'Hakbang ' + (step + 1) + ' sa ' + S.length, 'cnt'));
   const st = el('div', '', 'stage' + (s.scenes ? '' : ' solo')), ch = el('div', '', 'char ' + (s.mode || '')); ch.id = 'char'; ch.innerHTML = AVATAR; st.append(ch);
   if (s.scenes) {
@@ -212,10 +245,11 @@ function render() {
     const sr = el('div', '', 'scr'); sr.id = 'scr';
     const fg = el('div', '👆'); fg.id = 'fin'; const rp = el('div'); rp.id = 'rip';
     ph.append(sr, rp, fg); st.append(ph);
-  } else if (!s.mode) $('#arm');
-  const say = el('div', '', 'say'), p = el('p', s.say); p.id = 'bub'; say.append(el('small', NAME + ' • AI Assistant'), p);
+  }
+  const say = el('div', '', 'say'), p = el('p', s.say); p.id = 'bub'; p.setAttribute('aria-live', 'polite'); say.append(el('small', NAME + ' • AI Assistant'), p);
   app.append(st, say, el('h2', s.title, 'st'));
   s.body().forEach(n => app.append(n));
+  if (s.scenes) app.append(tip('Maaaring bahagyang iba ang itsura ng app sa phone mo. Sundan ang mga salita sa itaas kung hindi magkapareho.'));
   const nav = el('div', '', 'nav');
   if (step > 0) { const b = el('button', '← Balik', 'bk'); b.onclick = () => { step--; render(); window.scrollTo(0, 0); }; nav.append(b); }
   if (s.scenes) { const b = el('button', '↻ Ulitin', 'rp'); b.onclick = () => { play(); }; nav.append(b); }
