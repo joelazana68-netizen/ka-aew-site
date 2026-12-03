@@ -45,6 +45,7 @@
   }
   .signup .vbox::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,55,.05) 40%,rgba(0,30,55,.55) 100%)}
   .signup .vbox.on::after{display:none}
+  .signup .vbox.short{aspect-ratio:9/16;max-width:300px;margin:0 auto}
   .signup .play{
     position:absolute;z-index:1;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;
     background:var(--red);box-shadow:0 0 0 8px rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.35);
@@ -122,9 +123,9 @@
     <h1>“How to Stop Re-Typing Your Day”</h1>
   </div>
 
-  <div class="vwrap" id="vwrap">
+  <div class="vwrap" id="vwrap" style="display:none">
     <div class="vbox" id="vbox" role="button" tabindex="0" aria-label="I-play ang video"><span class="play"></span></div>
-    <p class="vcap">Panoorin muna ang video, tapos kunin ang libreng copy sa baba.</p>
+    <p class="vcap" id="vcap">Panoorin muna ang video, tapos kunin ang libreng copy sa baba.</p>
   </div>
 
   <div class="body">
@@ -161,11 +162,19 @@
 <script src="config.js"></script><script src="app.js"></script>
 <script>
 track('index', 'View');
-(function () {
-  const id = ytId(K.INTRO_VIDEO || K.SALES_VIDEO);
-  if (!id) { $('#vwrap').style.display = 'none'; return; }
+getContent().then(c => {
+  const off = ['NO', 'OFF', 'HIDE', 'FALSE'].indexOf(String(c.index_video_show || 'YES').trim().toUpperCase()) >= 0;
+  const src = c.index_video || K.INTRO_VIDEO || K.SALES_VIDEO;
+  const id = ytId(src);
+  if (off || !id) return;
+  if (c.index_video_caption) $('#vcap').textContent = c.index_video_caption;
+  $('#vwrap').style.display = 'block';
   const box = $('#vbox');
-  box.style.backgroundImage = 'url(https://img.youtube.com/vi/' + id + '/hqdefault.jpg)';
+  if (/\/shorts\//.test(String(src))) box.classList.add('short');          // vertical video
+  const thumb = 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg';
+  const im = new Image();
+  im.onload = () => { if (im.naturalWidth > 120) box.style.backgroundImage = 'url(' + thumb + ')'; };   // ignore YouTube's gray placeholder
+  im.src = thumb;
   const play = () => {
     track('index', 'Play Video');
     const f = document.createElement('iframe');
@@ -176,7 +185,7 @@ track('index', 'View');
   };
   box.onclick = play;
   box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } };
-})();
+});
 const MSGS = {
   invalid_input: 'Pakisuri ang pangalan at email mo.',
   too_many: 'Masyadong maraming subok. Subukan ulit mamaya.',
