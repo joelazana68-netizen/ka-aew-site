@@ -302,10 +302,32 @@ function walkIn(ch) {
   ch.classList.add('enter', 'walking');
   setTimeout(() => ch.classList.remove('enter', 'walking'), 1100);
 }
-function sayIt(t) {
-  const b = $('#bub'), c = $('#char'); if (!b) return;
-  b.textContent = t; c.classList.add('talk');
-  setTimeout(() => c.classList.remove('talk'), Math.min(2600, t.length * 55));
+/* ---------- BOSES ni Kuya Kobo (built-in na boses ng phone, libre) ---------- */
+let V = true; try { V = localStorage.getItem('kv') !== '0'; } catch (e) {}
+const CAN = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function cleanSpeech(t) {
+  return String(t).replace(/KoboCollect/gi, 'Kobo Collect').replace(/KoboToolbox/gi, 'Kobo Toolbox').replace(/Ka-AEW/g, 'Ka A E W').replace(/\bAEW\b/g, 'A E W')
+    .replace(/\bGPS\b/g, 'G P S').replace(/\bOK\b/g, 'okey').replace(/[^\p{L}\p{N}\s.,!?:;'’“”"-]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function pickVoice() { try { return speechSynthesis.getVoices().find(v => /^(fil|tl)/i.test(v.lang)) || null; } catch (e) { return null; } }
+function stopSpeak() { if (CAN) { try { speechSynthesis.cancel(); } catch (e) {} } const c = $('#char'); if (c) c.classList.remove('talk'); }
+function speak(t) {
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(cleanSpeech(t)), v = pickVoice(), c = $('#char'); let done = false;
+    u.lang = v ? v.lang : 'fil-PH'; if (v) u.voice = v; u.rate = .93; u.pitch = 1.12;
+    const fin = () => { if (done) return; done = true; if (c) c.classList.remove('talk'); res(); };
+    u.onstart = () => { if (c) c.classList.add('talk'); };
+    u.onend = fin; u.onerror = fin;
+    setTimeout(fin, Math.min(12000, t.length * 95 + 2500));
+    try { speechSynthesis.speak(u); } catch (e) { fin(); }
+  });
+}
+function sayIt(t, voice) {
+  const b = $('#bub'), c = $('#char'); if (!b) return null;
+  b.textContent = t;
+  if (voice && CAN && V) return speak(t);
+  c.classList.add('talk'); setTimeout(() => c.classList.remove('talk'), Math.min(2600, t.length * 55));
+  return null;
 }
 function pointAt(t) {
   const ph = $('#phone').getBoundingClientRect(), tr = t.getBoundingClientRect();
@@ -319,16 +341,17 @@ function pointAt(t) {
 async function play() {
   const id = ++run, s = S[step]; if (!s.scenes) return;
   const scr = $('#scr'), fin = $('#fin'), rip = $('#rip');
-  for (;;) {
+  for (let pass = 0; ; pass++) {
     for (const c of s.scenes) {
       if (id !== run) return;
       scr.textContent = ''; scr.append(c.screen()); scr.className = 'scr'; void scr.offsetWidth; scr.className = 'scr in';
-      sayIt(c.say); await sleep(1300); if (id !== run) return;
+      const sp = sayIt(c.say, pass === 0); await sleep(1300); if (id !== run) return;
       const t = scr.querySelector('[data-t]');
       if (t) {
         pointAt(t); await sleep(1500); if (id !== run) return;
         rip.className = ''; void rip.offsetWidth; rip.className = 'go'; t.classList.add('hit'); await sleep(900);
       } else { $('#arm').style.transform = REST; await sleep(2200); }
+      if (sp) await sp;
     }
     if (id !== run) return;
     fin.style.left = '80%'; fin.style.top = '105%'; await sleep(1400);
@@ -337,7 +360,7 @@ async function play() {
 
 /* ---------- pagguhit ng page ---------- */
 function render() {
-  run++; saveStep();
+  run++; saveStep(); stopSpeak();
   const s = S[step], app = $('#app'); app.textContent = '';
   const bar_ = el('div', '', 'bar'); S.forEach((x, i) => { const d = el('i', '', i <= step ? 'on' : ''); if (i < step) { d.style.cursor = 'pointer'; d.title = 'Balik dito'; d.onclick = () => { step = i; render(); window.scrollTo(0, 0); }; } bar_.append(d); });
   app.append(bar_, el('div', 'Hakbang ' + (step + 1) + ' sa ' + S.length, 'cnt'));
@@ -351,9 +374,17 @@ function render() {
   const say = el('div', '', 'say'), p = el('p', s.say); p.id = 'bub'; p.setAttribute('aria-live', 'polite'); say.append(el('small', NAME + ' • AI Assistant'), p);
   const ask = el('button', '💬 Magtanong kay ' + NAME, 'askk'); ask.type = 'button'; ask.onclick = () => { const c = $('#cc'); if (c) c.click(); };
   const hint = el('div', 'Nahihirapan po ba kayo? I-tap ang ↻ Ulitin para mapanood ulit, o pindutin ang 💬 at sasagutin ko ang tanong ninyo. Nandito lang ako!', 'hint'); hint.id = 'hint';
-  say.append(ask, hint);
+  say.append(ask);
+  if (CAN) {
+    const vb = el('button', '', 'askk'); vb.type = 'button'; vb.style.marginLeft = '6px';
+    const lab = () => V ? '🔊 Boses: ON' : '🔇 Boses: OFF';
+    vb.textContent = lab();
+    vb.onclick = () => { V = !V; try { localStorage.setItem('kv', V ? '1' : '0'); } catch (e) {} vb.textContent = lab(); stopSpeak(); if (V) { const bb = $('#bub'); if (bb) speak(bb.textContent); } };
+    say.append(vb);
+  }
+  say.append(hint);
   app.append(st, say, el('h2', s.title, 'st'));
-  clearTimeout(idleT); idleT = setTimeout(() => { const hh = $('#hint'), c = $('#char'); if (hh) hh.style.display = 'block'; if (c && !s.mode) { c.classList.add('wave'); setTimeout(() => c.classList.remove('wave'), 3500); } }, 30000);
+  clearTimeout(idleT); idleT = setTimeout(() => { const hh = $('#hint'), c = $('#char'); if (hh) { hh.style.display = 'block'; if (CAN && V) speak(hh.textContent); } if (c && !s.mode) { c.classList.add('wave'); setTimeout(() => c.classList.remove('wave'), 3500); } }, 30000);
   s.body().forEach(n => app.append(n));
   if (s.scenes) app.append(tip('Maaaring bahagyang iba ang itsura ng app sa phone mo. Sundan ang mga salita sa itaas kung hindi magkapareho.'));
   const nav = el('div', '', 'nav');
@@ -364,7 +395,7 @@ function render() {
   const who = el('p', '', 'muted'); who.style.cssText = 'text-align:center;margin:16px 0 0';
   const fa = el('a', 'Hindi ikaw' + (first ? ' si ' + first : '') + '? Gumamit ng ibang email'); fa.href = '#'; fa.onclick = e => { e.preventDefault(); forget(); };
   who.append(fa); app.append(who);
-  if (!s.scenes) { $('#arm').style.transform = s.mode ? '' : REST; sayIt(s.say); } else play();
+  if (!s.scenes) { $('#arm').style.transform = s.mode ? '' : REST; sayIt(s.say, true); } else play();
   if (!$('#cc')) initChat();
 }
 
