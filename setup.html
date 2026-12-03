@@ -467,7 +467,7 @@ function build() {
       body: () => [steps(['Siguraduhing may internet (Wi-Fi o data).', 'Sa main menu, i-tap ang Send Finalized Form.', 'Piliin ang form mo at i-tap ang Send Selected.']), tip('Kapag lumabas ang "Success", tapos ka na. Ganyan din ang gagawin mo sa totoong field work.')] },
     { key: 'done', title: 'Natapos ang Part sa Phone!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. Pero hindi pa po tayo tapos. Tingnan naman natin kung saan napunta ang ipinadala ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
       body: () => { const n = [tip('Nasa laptop na ang report mo. Pindutin ang NEXT para makita kung paano.')]; if (D.webform) n.push(link('Subukan sa Browser (para sa iPhone o walang Android)', D.webform, 'btn')); n.forEach(x => { x.style.marginTop = '10px'; }); return n; } },
-    { key: 'web', title: 'Tingnan ang Data sa KoboToolbox', say: 'Ngayon, lumipat tayo sa laptop o sa browser. Buksan natin ang website ng KoboToolbox at makikita ninyo ang ipinadala ninyo. Malinis na table na, at wala nang encode!',
+    { key: 'hakbang8', title: 'Tingnan ang Data sa KoboToolbox', say: 'Ngayon, lumipat tayo sa laptop o sa browser. Buksan natin ang website ng KoboToolbox at makikita ninyo ang ipinadala ninyo. Malinis na table na, at wala nang encode!',
       body: () => {
         const web = safeUrl(D.kobo_web, 'https://kf.kobotoolbox.org');
         const go = trk(link('BUKSAN ANG KOBOTOOLBOX WEBSITE', web), 'Open KoboToolbox'); go.style.margin = '12px 0';
@@ -477,7 +477,7 @@ function build() {
           tip('Iisang demo account ang gamit ng lahat, kaya baka makita mo rin ang entries ng iba. Okay lang iyon. Sa sarili mong account, ikaw lang ang makakakita ng data mo.')
         ];
       } },
-    { key: 'report', title: 'I-download ang Report', say: 'Isang click lang, may Excel report na kayo! Ito ang pinakamalaking pagkakaiba kumpara sa papel at notebook.',
+    { key: 'hakbang9', title: 'I-download ang Report', say: 'Isang click lang, may Excel report na kayo! Ito ang pinakamalaking pagkakaiba kumpara sa papel at notebook.',
       body: () => {
         const n = [steps(['Sa project mo, i-click ang DATA, tapos Downloads.', 'Sa Select export type, piliin ang XLS.', 'I-click ang EXPORT at maghintay ng ilang segundo.', 'Pindutin ang Download. Bukas na sa Excel ang report mo, ready for print.']), webMock('download')];
         const c = mk('div', 'cmp'), o = mk('div', 'old'), nw = mk('div', 'new');
@@ -491,7 +491,7 @@ function build() {
         else n.push(tip('Gusto mong makita ang demo web app? I-message si Sir Joel at ipapakita niya.'));
         return n;
       } },
-    { key: 'offer', title: 'Ano ang Susunod Para sa Iyo?', say: 'Nakita n’yo na po ang buong takbo, mula phone hanggang report. Ang tanong na lang: paano kayo magkakaroon nito para sa sarili ninyong trabaho? Dalawa po ang pwede ninyong piliin.',
+    { key: 'hakbang10', title: 'Ano ang Susunod Para sa Iyo?', say: 'Nakita n’yo na po ang buong takbo, mula phone hanggang report. Ang tanong na lang: paano kayo magkakaroon nito para sa sarili ninyong trabaho? Dalawa po ang pwede ninyong piliin.',
       body: () => {
         const n = [];
         const why = mk('div', 'edge');
