@@ -165,7 +165,7 @@ track('index', 'View');
 // Kukunin ang video settings sa Google Sheet. Kung bumagal o pumalya, config.js ang gagamitin para hindi mawala ang video.
 const waitContent = () => Promise.race([
   (typeof getContent === 'function' ? getContent() : Promise.resolve({})).catch(() => ({})),
-  new Promise(res => setTimeout(() => res({}), 3500))
+  new Promise(res => setTimeout(() => res(savedContent()), 9000))
 ]);
 waitContent().then(c => {
   c = c || {};

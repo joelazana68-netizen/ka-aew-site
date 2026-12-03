@@ -19,5 +19,5 @@
 <script>
 track('thanks', 'View');
 $('#bp').onclick = () => track('thanks', 'Click Blueprint Link');
-const v = videoBox(K.THANKS_VIDEO); if (v) $('#vid').append(v);
+contentFast().then(c => { const v = videoBox((c || {}).thanks_video) || videoBox(K.THANKS_VIDEO); if (v) $('#vid').append(v); });
 </script></body></html>

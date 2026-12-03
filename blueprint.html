@@ -32,7 +32,7 @@
 track('blueprint', 'View');
 $('#cta').href = K.MESSENGER;
 $('#cta').onclick = () => track('blueprint', 'Click Messenger');
-const v = videoBox(K.SALES_VIDEO); if (v) $('#vid').append(v);
+contentFast().then(c => { const v = videoBox((c || {}).sales_video) || videoBox(K.SALES_VIDEO); if (v) $('#vid').append(v); });
 initChat();
 
 api('feedbacks').then(r => {
