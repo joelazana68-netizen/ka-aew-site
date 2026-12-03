@@ -255,12 +255,12 @@ function build() {
   const QRS = [sc('Sa unang screen, i-tap ang “Configure with QR code”.', () => welcome('qr')),
     sc('Ituro ang camera sa QR code na nasa ibang device. Kusa itong babasahin.', scan), sc('Lalabas ang project. Tapos na ang login, walang i-type!', () => done('Project added'))];
   S = [
-    { title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ituturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
+    { key: 'welcome', title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ituturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
       body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('5 hakbang lang: Install, Login, Kunin ang Form, Sagutan, Send.')); return n; } },
-    { title: 'Step 1: I-install ang KoboCollect', say: 'Panoorin ninyo ang daliri ko. Doon po tayo magta-tap.',
+    { key: 'step1', title: 'Step 1: I-install ang KoboCollect', say: 'Panoorin ninyo ang daliri ko. Doon po tayo magta-tap.',
       scenes: [sc('Sa Play Store, i-tap ang asul na Install button.', gpInstall), sc('Lalabas ang “Pending…”. Hintayin lang.', () => gpWait('Pending…')), sc('Nagda-download na (mga 16 MB). Hintayin hanggang matapos.', () => gpWait('38% of 16.30 MB')), sc('Lalabas ang “Installation completed”. I-tap ang Open.', installed)],
       body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang asul na Install. Hintayin ang Pending at download (mga 16 MB).', 'Kapag lumabas ang "Installation completed", i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Iba-iba ang itsura ng "Installation completed" depende sa brand ng phone. Kung wala, i-tap lang ang Open sa Play Store. Hindi lumabas? I-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
-    { title: 'Step 2: Ilagay ang Login', say: 'Ngayon, ikokonekta natin ang app sa demo account.',
+    { key: 'step2', title: 'Step 2: Ilagay ang Login', say: 'Ngayon, ikokonekta natin ang app sa demo account.',
       get scenes() { return qrMode ? QRS : TYPED; },
       body: () => {
         const typed = el('div'), qrp = el('div');
@@ -279,21 +279,21 @@ function build() {
         tabs.append(b1, b2); set(qrMode, false);
         return [tabs, typed, qrp];
       } },
-    { title: 'Step 3: Kunin ang Demo Form', say: 'Ito ang "catching the flying form". Kailangan pa ng internet dito.',
+    { key: 'step3', title: 'Step 3: Kunin ang Demo Form', say: 'Ito ang "catching the flying form". Kailangan pa ng internet dito.',
       scenes: [sc('I-tap ang Get Blank Form.', () => menu('Get Blank Form')), sc('Lagyan ng check ang form.', () => list('Get Blank Form', { chk: true })),
         sc('Tapos i-tap ang Get Selected.', () => list('Get Blank Form', { on: true, btn: 'Get Selected' })), sc('Kapag lumabas ang "Successful", nakuha na ang form!', () => done('Successful'))],
       body: () => [steps(['Sa main menu, i-tap ang Get Blank Form.', 'Lagyan ng check ang form na "' + form + '".', 'I-tap ang Get Selected. Hintaying lumabas ang "Successful".'])] },
-    { title: 'Step 4: Sagutan ang Form', say: 'Ito na ang totoong gamit sa field. Kahit walang signal, gagana ito.',
+    { key: 'step4', title: 'Step 4: Sagutan ang Form', say: 'Ito na ang totoong gamit sa field. Kahit walang signal, gagana ito.',
       scenes: [sc('I-tap ang Fill Blank Form.', () => menu('Fill Blank Form')), sc('Piliin ang form na kinuha natin.', pick),
         sc('Sa GPS question, i-tap ang Start GeoPoint at tumayo nang 10 segundo.', () => kids(mk('div'), bar('Farm Visit'), mk('div', 'q', 'GPS ng farm'), btn('Start GeoPoint', true))),
         sc('Sa dulo, lagyan ng check ang Finalize.', () => list('Save Form', { chk: true, name: 'Finalize' })),
         sc('Tapos i-tap ang Save Form and Exit.', () => list('Save Form', { on: true, name: 'Finalize', btn: 'Save Form and Exit' }))],
       body: () => [steps(['Sa main menu, i-tap ang Fill Blank Form, tapos piliin ang "' + form + '".', 'Sagutan ang bawat tanong. Swipe pakaliwa para sa susunod.', 'Sa GPS question: i-tap ang Start GeoPoint, tumayo nang 10 segundo, tapos Save Point.', 'Sa litrato: i-tap ang camera icon at kumuha ng picture. Kapag tinanong, i-tap ang Allow.', 'Sa dulo, lagyan ng check ang "Finalize" at i-tap ang Save Form and Exit.'])] },
-    { title: 'Step 5: I-send ang Form', say: 'Last step na po! Ito ang "Bank" phase. Lilipad na ang report mula sa phone.',
+    { key: 'step5', title: 'Step 5: I-send ang Form', say: 'Last step na po! Ito ang "Bank" phase. Lilipad na ang report mula sa phone.',
       scenes: [sc('I-tap ang Send Finalized Form.', () => menu('Send Finalized Form')), sc('Lagyan ng check ang form mo.', () => list('Send Finalized Form', { chk: true })),
         sc('I-tap ang Send Selected.', () => list('Send Finalized Form', { on: true, btn: 'Send Selected' })), sc('Success! Nasa laptop na ang report mo.', () => done('Success'))],
       body: () => [steps(['Siguraduhing may internet (Wi-Fi o data).', 'Sa main menu, i-tap ang Send Finalized Form.', 'Piliin ang form mo at i-tap ang Send Selected.']), tip('Kapag lumabas ang "Success", tapos ka na. Ganyan din ang gagawin mo sa totoong field work.')] },
-    { title: 'Congratulations!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
+    { key: 'done', title: 'Congratulations!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
       body: () => { const n = [link('TINGNAN ANG BLUEPRINT', 'blueprint.html')]; if (D.webform) n.push(link('Subukan sa Browser (para sa iPhone o walang Android)', D.webform, 'btn')); n.push(link('Gumawa ng sarili mong form (AI Form Maker)', 'formmaker.html', 'btn')); n.forEach(a => { a.style.marginTop = '10px'; }); return n; } }
   ];
 }
@@ -311,7 +311,7 @@ function cleanSpeech(t) {
     .replace(/\bGPS\b/g, 'G P S').replace(/\bOK\b/g, 'okey').replace(/[^\p{L}\p{N}\s.,!?:;'’“”"-]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 function pickVoice() { try { return speechSynthesis.getVoices().find(v => /^(fil|tl)/i.test(v.lang)) || null; } catch (e) { return null; } }
-function stopSpeak() { if (CAN) { try { speechSynthesis.cancel(); } catch (e) {} } const c = $('#char'); if (c) c.classList.remove('talk'); }
+function stopSpeak() { stopVO(); if (CAN) { try { speechSynthesis.cancel(); } catch (e) {} } const c = $('#char'); if (c) c.classList.remove('talk'); }
 function speak(t) {
   return new Promise(res => {
     const u = new SpeechSynthesisUtterance(cleanSpeech(t)), v = pickVoice(), c = $('#char'); let done = false;
@@ -323,9 +323,46 @@ function speak(t) {
     try { speechSynthesis.speak(u); } catch (e) { fin(); }
   });
 }
+/* ---------- VOICE OVER: sariling boses ni Joel (tab "Voice Over" sa Google Sheet) ----------
+   Bawat hakbang ay may sariling audio. Kapag wala o pumalya ang audio, robot voice ang gagamitin. */
+const AU = new Audio(); AU.preload = 'auto';
+const VBAD = {};               // mga audio na pumalya (hindi na susubukan ulit sa page na ito)
+let voBlocked = false;         // hinarang ng browser ang autoplay: tutugtog sa susunod na pindot
+function voUrl(k) { return (D && D.voice && !VBAD[k] && D.voice[k]) || ''; }
+function voKey() {
+  const s = S[step]; if (!s) return '';
+  return (s.key === 'step2' && qrMode && voUrl('step2qr')) ? 'step2qr' : (s.key || '');
+}
+function hasVO() { return !!voUrl(voKey()); }
+function anyVO() { return !!(D && D.voice && Object.keys(D.voice).length); }
+function voTalk(on) { const c = $('#char'); if (c) c.classList.toggle('talk', on); }
+function stopVO() { try { AU.pause(); } catch (e) {} }
+function playVO() {
+  const k = voKey(), u = voUrl(k);
+  if (!u || !V) return false;
+  stopVO();
+  if (AU.getAttribute('data-k') !== k) { AU.src = u; AU.setAttribute('data-k', k); }
+  try { AU.currentTime = 0; } catch (e) {}
+  AU.onplaying = () => voTalk(true);
+  AU.onpause = AU.onended = () => voTalk(false);
+  AU.onerror = () => {
+    VBAD[k] = 1; AU.removeAttribute('data-k'); voTalk(false);
+    track('setup', 'Voice error ' + k);
+    if (CAN && V && k === voKey()) { const b = $('#bub'); if (b) speak(b.textContent); }   // fallback: robot voice
+  };
+  const pr = AU.play();
+  if (pr && pr.then) pr.then(() => { voBlocked = false; }).catch(e => { if (e && e.name === 'NotAllowedError') voBlocked = true; });
+  return true;
+}
+// Kapag hinarang ang autoplay (hal. sa unang bukas ng page), tutugtog sa unang pindot ng user.
+document.addEventListener('click', () => setTimeout(() => {
+  if (voBlocked && V && hasVO() && AU.paused) { voBlocked = false; playVO(); }
+}, 0), true);
+
 function sayIt(t, voice) {
   const b = $('#bub'), c = $('#char'); if (!b) return null;
   b.textContent = t;
+  if (V && hasVO() && !AU.paused) return null;          // nagsasalita ang voice over, huwag sabayan
   if (voice && CAN && V) return speak(t);
   c.classList.add('talk'); setTimeout(() => c.classList.remove('talk'), Math.min(2600, t.length * 55));
   return null;
@@ -342,11 +379,12 @@ function pointAt(t) {
 async function play() {
   const id = ++run, s = S[step]; if (!s.scenes) return;
   const scr = $('#scr'), fin = $('#fin'), rip = $('#rip');
+  playVO();                                              // isang audio para sa buong hakbang
   for (let pass = 0; ; pass++) {
     for (const c of s.scenes) {
       if (id !== run) return;
       scr.textContent = ''; scr.append(c.screen()); scr.className = 'scr'; void scr.offsetWidth; scr.className = 'scr in';
-      const sp = sayIt(c.say, pass === 0); await sleep(1300); if (id !== run) return;
+      const sp = sayIt(c.say, pass === 0 && !hasVO()); await sleep(1300); if (id !== run) return;
       const t = scr.querySelector('[data-t]');
       if (t) {
         pointAt(t); await sleep(1500); if (id !== run) return;
@@ -376,16 +414,16 @@ function render() {
   const ask = el('button', '💬 Magtanong kay ' + NAME, 'askk'); ask.type = 'button'; ask.onclick = () => { const c = $('#cc'); if (c) c.click(); };
   const hint = el('div', 'Nahihirapan po ba kayo? I-tap ang ↻ Ulitin para mapanood ulit, o pindutin ang 💬 at sasagutin ko ang tanong ninyo. Nandito lang ako!', 'hint'); hint.id = 'hint';
   say.append(ask);
-  if (CAN) {
+  if (CAN || anyVO()) {
     const vb = el('button', '', 'askk'); vb.type = 'button'; vb.style.marginLeft = '6px';
     const lab = () => V ? '🔊 Boses: ON' : '🔇 Boses: OFF';
     vb.textContent = lab();
-    vb.onclick = () => { V = !V; try { localStorage.setItem('kv', V ? '1' : '0'); } catch (e) {} vb.textContent = lab(); stopSpeak(); if (V) { const bb = $('#bub'); if (bb) speak(bb.textContent); } };
+    vb.onclick = () => { V = !V; try { localStorage.setItem('kv', V ? '1' : '0'); } catch (e) {} vb.textContent = lab(); stopSpeak(); if (V && !playVO() && CAN) { const bb = $('#bub'); if (bb) speak(bb.textContent); } };
     say.append(vb);
   }
   say.append(hint);
   app.append(st, say, el('h2', s.title, 'st'));
-  clearTimeout(idleT); idleT = setTimeout(() => { const hh = $('#hint'), c = $('#char'); if (hh) { hh.style.display = 'block'; if (CAN && V) speak(hh.textContent); } if (c && !s.mode) { c.classList.add('wave'); setTimeout(() => c.classList.remove('wave'), 3500); } }, 30000);
+  clearTimeout(idleT); idleT = setTimeout(() => { const hh = $('#hint'), c = $('#char'); if (hh) { hh.style.display = 'block'; if (CAN && V && AU.paused) speak(hh.textContent); } if (c && !s.mode) { c.classList.add('wave'); setTimeout(() => c.classList.remove('wave'), 3500); } }, 30000);
   s.body().forEach(n => app.append(n));
   if (s.scenes) app.append(tip('Maaaring bahagyang iba ang itsura ng app sa phone mo. Sundan ang mga salita sa itaas kung hindi magkapareho.'));
   const nav = el('div', '', 'nav');
@@ -396,7 +434,7 @@ function render() {
   const who = el('p', '', 'muted'); who.style.cssText = 'text-align:center;margin:16px 0 0';
   const fa = el('a', 'Hindi ikaw' + (first ? ' si ' + first : '') + '? Gumamit ng ibang email'); fa.href = '#'; fa.onclick = e => { e.preventDefault(); forget(); };
   who.append(fa); app.append(who);
-  if (!s.scenes) { $('#arm').style.transform = s.mode ? '' : REST; sayIt(s.say, true); } else play();
+  if (!s.scenes) { $('#arm').style.transform = s.mode ? '' : REST; if (!playVO()) sayIt(s.say, true); } else play();
   if (!$('#cc')) initChat();
 }
 
