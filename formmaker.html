@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gawin ang Kobo Form Mo | Ka-AEW PH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{--paddy:#2f7d4f;--paddy-dk:#256640;--straw:#f6ecd0;--sky:#e6f0f8;--paper:#fffdf7}
+  body.fm{background:linear-gradient(180deg,var(--sky) 0%,#f4f6ef 55%,var(--straw) 100%);min-height:100vh}
+  .fm .wrap{max-width:620px;margin:16px auto}
+  .fm .panel{background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,74,128,.16),0 2px 6px rgba(0,0,0,.05)}
+  .fm .top{padding:26px 28px;background:linear-gradient(135deg,#00487d 0%,#0a5f9e 100%);color:#fff}
+  .fm .top h1{color:#fff;text-align:left;font-size:26px;margin:0 0 8px}
+  .fm .top p{margin:0;color:#dcecf8;font-size:15px}
+  .fm .body{padding:26px 28px 30px}
+  .fm label{display:block;font-size:13px;font-weight:700;color:#3a4a5a;margin:0 0 6px}
+  .fm textarea,.fm input{border-radius:12px;border:2px solid #dbe3ea;background:#fff;font-size:16px}
+  .fm textarea{resize:vertical;min-height:130px}
+  .fm textarea:focus,.fm input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,74,128,.12)}
+  .fm .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .fm .chip{border:1.5px solid #cfd9e2;background:#fff;border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif;color:#25506f;cursor:pointer}
+  .fm .chip:hover{border-color:var(--blue);background:#f1f7fc}
+  .fm .hint{font-size:13px;color:#667585;margin:0 0 6px}
+  .fm .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;padding:17px;border:0;border-radius:12px;cursor:pointer;background:var(--paddy);color:#fff;font:800 17px Inter,sans-serif;box-shadow:0 5px 0 var(--paddy-dk);transition:transform .08s,box-shadow .08s}
+  .fm .go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--paddy-dk)}
+  .fm .go:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .fm .go:disabled{opacity:.8;cursor:wait}
+  .fm .spin{display:none;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+  .fm .go.busy .spin{display:block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .fm #msg{margin-top:14px;font-weight:600;font-size:14px;border-radius:10px;color:var(--red)}
+  .fm #msg:not(:empty){padding:12px 14px;background:#fff1f1}
+  .fm .note{margin:18px 0 0;padding-top:14px;border-top:1px dashed #d9dfe5;font-size:13px;color:#667585}
+
+  .fm #result{display:none;padding:26px 28px 30px}
+  .fm #result h2{color:var(--paddy-dk);margin:0 0 4px}
+  .fm .dl{display:block;text-align:center;margin:16px 0;padding:16px;border-radius:12px;background:var(--blue);color:#fff;font:800 17px Inter,sans-serif;text-decoration:none;box-shadow:0 5px 0 #003458}
+  .fm ol.steps{padding-left:20px;margin:0 0 18px}
+  .fm ol.steps li{margin-bottom:8px}
+  .fm .qs{border:1px solid #e3e9ef;border-radius:12px;background:#fff;padding:6px 14px;max-height:280px;overflow-y:auto}
+  .fm .q{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f2f4;font-size:14px}
+  .fm .q:last-child{border-bottom:0}
+  .fm .q span{flex:0 0 auto;color:#667585;font-size:12px;background:#eef2f7;border-radius:6px;padding:2px 8px;align-self:center}
+  .fm .again{display:block;width:100%;margin-top:14px;padding:12px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue);font:700 15px Inter,sans-serif;cursor:pointer}
+  @media(max-width:480px){.fm .top,.fm .body,.fm #result{padding-left:18px;padding-right:18px}.fm .top h1{font-size:22px}}
+</style>
+</head>
+<body class="fm">
+<div class="wrap"><div class="panel">
+
+  <div class="top">
+    <h1>Gawin ang Kobo Form Mo, ready na in minutes.</h1>
+    <p>I-type lang ang idea mo. Gagawin ng AI ang form na i-a-upload mo sa KoboToolbox.</p>
+  </div>
+
+  <div class="body" id="formArea">
+    <form id="mf">
+      <label for="idea">Anong form ang kailangan mo?</label>
+      <p class="hint">Isulat kung ano ang gusto mong itanong sa farmer. Pwedeng Tagalog o English.</p>
+      <div class="chips" id="chips"></div>
+      <textarea id="idea" name="idea" maxlength="800" required placeholder="Halimbawa: Survey ng mais farmers: pangalan, barangay, laki ng sakahan, variety, may peste ba, GPS, litrato"></textarea>
+      <label for="em" style="margin-top:12px">Email Address</label>
+      <input id="em" name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="halimbawa@gmail.com">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="go" id="btn"><span class="spin"></span><span id="bt">GAWIN ANG FORM KO</span></button>
+    </form>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <p class="note">Ang email ay para lang sa limit ng paggamit (hanggang 5 form kada oras). Mas maikli ang form, mas mabilis sa field.</p>
+  </div>
+
+  <div id="result">
+    <h2 id="rt">Ready na ang form mo!</h2>
+    <p class="muted" id="rc"></p>
+    <a class="dl" id="dl" href="#" download>⬇ I-DOWNLOAD ANG FORM (.xlsx)</a>
+    <strong>I-upload sa KoboToolbox (3 hakbang):</strong>
+    <ol class="steps">
+      <li>Mag-login sa <b>kf.kobotoolbox.org</b>, pindutin ang <b>NEW</b>, piliin ang <b>Upload an XLSForm</b>, at i-pick ang na-download na file.</li>
+      <li>Pindutin ang <b>Create project</b>, tapos <b>Deploy</b>.</li>
+      <li>Sa phone mo: buksan ang KoboCollect at i-tap ang <b>Get Blank Form</b>.</li>
+    </ol>
+    <strong>Mga tanong sa form mo:</strong>
+    <div class="qs" id="qs"></div>
+    <p class="muted" style="margin-top:12px">May error sa pag-upload? Kopyahin ang mensahe at i-message si <a id="help" target="_blank" rel="noopener">Sir Joel</a>.</p>
+    <button class="again" id="again">Gumawa ng ibang form</button>
+  </div>
+
+</div></div>
+
+<script src="config.js"></script><script src="app.js"></script>
+<script>
+track('formmaker', 'View');
+$('#help').href = K.MESSENGER;
+
+const EXAMPLES = {
+  'Mais farmers': 'Survey ng mais farmers: pangalan, barangay, laki ng sakahan sa ektarya, variety ng mais, may peste ba, GPS ng farm, litrato ng tanim',
+  'Inventory ng baboy': 'Inventory ng baboy ng backyard raisers: pangalan ng may-ari, barangay, bilang ng baboy, edad, may sakit ba, GPS, litrato',
+  'Request ng farmers': 'Anti-limot tracker ng request ng farmers: pangalan, barangay, contact number, uri ng request, petsa, status ng aksyon'
+};
+Object.keys(EXAMPLES).forEach(k => {
+  const b = el('button', k, 'chip'); b.type = 'button';
+  b.onclick = () => { $('#idea').value = EXAMPLES[k]; $('#idea').focus(); };
+  $('#chips').append(b);
+});
+
+const ERR = {
+  invalid_email: 'Pakisuri ang email mo.',
+  idea_short: 'Medyo maikli ang idea. Isulat kung anong mga tanong ang gusto mo.',
+  too_many: 'Naka-5 form ka na ngayong oras. Subukan ulit mamaya.',
+  busy: 'Maraming gumagamit ngayon. Subukan ulit mamaya.',
+  blocked: 'Hindi naipadala. Paki-refresh ang page at subukan ulit.',
+  ai_failed: 'Hindi nagawa ng AI ang form. Subukan ulit, o gawing mas malinaw ang idea.',
+  build_failed: 'May problema sa paggawa ng file. Subukan ulit.',
+  network: 'Walang koneksyon sa server. Subukan ulit.'
+};
+const TYPES = {
+  text: 'sulat', integer: 'bilang', decimal: 'decimal', select_one: 'pili isa', select_multiple: 'pili marami',
+  geopoint: 'GPS', image: 'litrato', date: 'petsa', note: 'paalala'
+};
+
+let lastUrl = '';
+$('#mf').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, b = $('#btn'), m = $('#msg'), t = $('#bt');
+  m.textContent = '';
+  b.disabled = true; b.classList.add('busy'); t.textContent = 'Ginagawa na... (mga 20 segundo)';
+  const r = await api('makeform', { idea: f.idea.value, email: f.email.value, website: f.website.value });
+  b.disabled = false; b.classList.remove('busy'); t.textContent = 'GAWIN ANG FORM KO';
+  if (!r.ok) { m.textContent = ERR[r.error] || 'May problema. Subukan ulit.'; return; }
+
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  const bytes = Uint8Array.from(atob(r.file), c => c.charCodeAt(0));
+  lastUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  const dl = $('#dl'); dl.href = lastUrl; dl.download = r.filename;
+  $('#rt').textContent = r.title;
+  $('#rc').textContent = r.count + ' tanong';
+  const qs = $('#qs'); qs.textContent = '';
+  r.preview.forEach(x => {
+    const d = el('div', '', 'q');
+    d.append(el('div', x.label + (x.required ? ' *' : '')), el('span', TYPES[x.type] || x.type));
+    qs.append(d);
+  });
+  $('#formArea').style.display = 'none'; $('#result').style.display = 'block';
+  window.scrollTo(0, 0);
+  track('formmaker', 'Generated');
+};
+$('#again').onclick = () => { $('#result').style.display = 'none'; $('#formArea').style.display = 'block'; };
+</script></body></html>
