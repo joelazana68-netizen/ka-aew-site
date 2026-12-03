@@ -181,6 +181,31 @@
   .tabs button{box-shadow:0 3px 0 #cfd9e2}
   .tabs button.on{box-shadow:0 3px 0 #003458}
   @media(prefers-reduced-motion:reduce){.stage::before,  .bar i.cur{animation:none}}
+  /* ===== v4: 3D transitions ===== */
+  #app{perspective:1100px}
+  #app.tf>*{animation:rise .6s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(min(var(--d,0),9)*60ms);transform-origin:50% 0}
+  @keyframes rise{from{opacity:0;transform:translateY(22px) rotateX(-14deg)}}
+  #app.tf>.stage{animation:swing .75s cubic-bezier(.2,.85,.25,1) both;transform-origin:50% 100%}
+  @keyframes swing{from{opacity:0;transform:translateX(calc(var(--dir,1)*55px)) rotateY(calc(var(--dir,1)*-28deg)) scale(.94)}}
+  .stage{perspective:700px;--px:0;--py:0}
+  .char{rotate:y calc(var(--px)*16deg);translate:calc(var(--px)*7px) calc(var(--py)*3px);transition:rotate .45s ease-out,translate .45s ease-out}
+  .phone{translate:calc(var(--px)*-9px) calc(var(--py)*-6px);transition:translate .45s ease-out}
+  .stage::before{translate:calc(var(--px)*14px) 0;transition:translate .6s ease-out}
+  .scr{perspective:600px}
+  .scr.in>div{animation:sw .55s cubic-bezier(.2,.85,.25,1)}
+  @keyframes sw{from{opacity:0;transform:translateX(34%) rotateY(-38deg) scale(.9)}60%{opacity:1}}
+  .pb,.mi,.cb,.gpi,.op,.wb,.wq{transition:transform .18s,box-shadow .18s}
+  .pb.hit,.mi.hit,.gpi.hit,.op.hit,.wb.hit,.wq.hit{transform:scale(.95)}
+  #fin.press{animation:press .4s ease-in-out}
+  @keyframes press{45%{transform:translate(-50%,-8%) scale(.78) rotate(-6deg)}}
+  .say{transform-origin:62px 0}
+  #app.tf>.say{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:.18s}
+  @keyframes pop{from{opacity:0;transform:scale(.7) rotateX(30deg)}}
+  .bar i{transition:background .4s,transform .4s}
+  .bar i.cur{transform:scaleY(1.25)}
+  .cf{position:fixed;z-index:50;width:9px;height:13px;border-radius:2px;pointer-events:none;animation:cf 1.15s cubic-bezier(.15,.7,.35,1) forwards}
+  @keyframes cf{to{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) rotateX(720deg)}}
+  @media(prefers-reduced-motion:reduce){#app.tf>*,#app.tf>.stage,#app.tf>.say,.scr.in>div,#fin.press{animation:none!important}.char,.phone{rotate:none;translate:none}}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
@@ -445,7 +470,7 @@ async function play() {
       const t = scr.querySelector('[data-t]');
       if (t) {
         pointAt(t); await sleep(1500); if (id !== run) return;
-        rip.className = ''; void rip.offsetWidth; rip.className = 'go'; t.classList.add('hit'); await sleep(900);
+        rip.className = ''; void rip.offsetWidth; rip.className = 'go'; t.classList.add('hit'); fin.classList.remove('press'); void fin.offsetWidth; fin.classList.add('press'); await sleep(900);
       } else { $('#arm').style.transform = REST; await sleep(2200); }
       if (sp) await sp;
     }
@@ -455,8 +480,27 @@ async function play() {
 }
 
 /* ---------- pagguhit ng page ---------- */
+let prevStep = 0;
+const CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Confetti na lumilipad (pang-celebrate sa Next at sa Congratulations)
+function burst(x, y, n, rain) {
+  if (CALM) return;
+  const cols = ['#2f7d4f', '#4cb176', '#f0c968', '#e32d2d', '#3b9ccf', '#ffd34d'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i'); c.className = 'cf';
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+    c.style.left = (rain ? Math.random() * innerWidth : x) + 'px'; c.style.top = (rain ? -20 : y) + 'px';
+    c.style.background = cols[i % cols.length];
+    c.style.setProperty('--tx', (rain ? (Math.random() - .5) * 120 : Math.cos(a) * d) + 'px');
+    c.style.setProperty('--ty', (rain ? innerHeight * (.6 + Math.random() * .4) : Math.sin(a) * d - 40) + 'px');
+    c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    if (rain) c.style.animationDuration = (1.6 + Math.random() * 1.4) + 's', c.style.animationDelay = (Math.random() * .6) + 's';
+    document.body.append(c); setTimeout(() => c.remove(), 3500);
+  }
+}
 function render() {
   run++; saveStep(); stopSpeak();
+  const dir = step >= prevStep ? 1 : -1; prevStep = step;
   const s = S[step], app = $('#app'); app.textContent = '';
   const bar_ = el('div', '', 'bar'); S.forEach((x, i) => { const d = el('i', '', (i <= step ? 'on' : '') + (i === step ? ' cur' : '')); if (i < step) { d.style.cursor = 'pointer'; d.title = 'Balik dito'; d.onclick = () => { step = i; render(); window.scrollTo(0, 0); }; } bar_.append(d); });
   app.append(bar_, el('div', 'Hakbang ' + (step + 1) + ' sa ' + S.length, 'cnt'));
@@ -486,8 +530,16 @@ function render() {
   const nav = el('div', '', 'nav');
   if (step > 0) { const b = el('button', '← Balik', 'bk'); b.onclick = () => { step--; render(); window.scrollTo(0, 0); }; nav.append(b); }
   if (s.scenes) { const b = el('button', '↻ Ulitin', 'rp'); b.onclick = () => { play(); }; nav.append(b); }
-  if (step < S.length - 1) { const b = el('button', step === 0 ? 'SIMULAN NA!' : 'NEXT →', 'nx'); b.onclick = () => { step++; track('setup', 'Step ' + step); render(); window.scrollTo(0, 0); }; nav.append(b); }
+  if (step < S.length - 1) { const b = el('button', step === 0 ? 'SIMULAN NA!' : 'NEXT →', 'nx'); b.onclick = e => { const r = e.currentTarget.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 26); step++; track('setup', 'Step ' + step); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; nav.append(b); }
   app.append(nav);
+  // 3D na pasok ng bawat bahagi, sunod-sunod; galing kanan kapag Next, galing kaliwa kapag Balik
+  app.classList.add('tf'); app.style.setProperty('--dir', dir);
+  Array.from(app.children).forEach((c, i) => c.style.setProperty('--d', i));
+  // 3D parallax: gumagalaw si Kuya Kobo at ang phone kasabay ng mouse o daliri
+  const tilt = e => { const r = st.getBoundingClientRect(); st.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 2); st.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 2); };
+  st.onpointermove = tilt; st.onpointerdown = tilt;
+  st.onpointerleave = () => { st.style.setProperty('--px', 0); st.style.setProperty('--py', 0); };
+  if (s.mode === 'cheer') setTimeout(() => burst(0, 0, 70, true), 350);
   const who = el('p', '', 'muted'); who.style.cssText = 'text-align:center;margin:16px 0 0';
   const fa = el('a', 'Hindi ikaw' + (first ? ' si ' + first : '') + '? Gumamit ng ibang email'); fa.href = '#'; fa.onclick = e => { e.preventDefault(); forget(); };
   who.append(fa); app.append(who);
