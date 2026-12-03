@@ -135,7 +135,9 @@ const AVATAR = '<svg viewBox="0 0 150 130" aria-hidden="true">' +
   '<g id="arm"><line x1="86" y1="92" x2="122" y2="92" stroke="#f1c08e" stroke-width="9" stroke-linecap="round"/><circle cx="125" cy="92" r="6.5" fill="#f1c08e"/></g></svg>';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let D = null, step = 0, S = [], first = '', email = '', run = 0;
-try { first = sessionStorage.getItem('kn') || ''; email = sessionStorage.getItem('ke') || ''; } catch (e) {}
+try { first = localStorage.getItem('kn') || ''; email = localStorage.getItem('ke') || ''; } catch (e) {}
+function saveStep() { try { localStorage.setItem('ks', String(step)); } catch (e) {} }
+function forget() { try { ['kn', 'ke', 'ks'].forEach(k => localStorage.removeItem(k)); } catch (e) {} location.href = 'index.html?new=1'; }
 
 /* ---------- maliliit na helper ---------- */
 function mk(t, c, x, tg) { const e = el(t, x, c); if (tg) e.dataset.t = 1; return e; }
@@ -277,7 +279,7 @@ async function play() {
 
 /* ---------- pagguhit ng page ---------- */
 function render() {
-  run++;
+  run++; saveStep();
   const s = S[step], app = $('#app'); app.textContent = '';
   const bar_ = el('div', '', 'bar'); S.forEach((x, i) => { const d = el('i', '', i <= step ? 'on' : ''); if (i < step) { d.style.cursor = 'pointer'; d.title = 'Balik dito'; d.onclick = () => { step = i; render(); window.scrollTo(0, 0); }; } bar_.append(d); });
   app.append(bar_, el('div', 'Hakbang ' + (step + 1) + ' sa ' + S.length, 'cnt'));
@@ -297,6 +299,9 @@ function render() {
   if (s.scenes) { const b = el('button', '↻ Ulitin', 'rp'); b.onclick = () => { play(); }; nav.append(b); }
   if (step < S.length - 1) { const b = el('button', step === 0 ? 'SIMULAN NA!' : 'NEXT →', 'nx'); b.onclick = () => { step++; track('setup', 'Step ' + step); render(); window.scrollTo(0, 0); }; nav.append(b); }
   app.append(nav);
+  const who = el('p', '', 'muted'); who.style.cssText = 'text-align:center;margin:16px 0 0';
+  const fa = el('a', 'Hindi ikaw' + (first ? ' si ' + first : '') + '? Gumamit ng ibang email'); fa.href = '#'; fa.onclick = e => { e.preventDefault(); forget(); };
+  who.append(fa); app.append(who);
   if (!s.scenes) { $('#arm').style.transform = s.mode ? '' : 'rotate(25deg)'; sayIt(s.say); } else play();
   if (!$('#cc')) initChat();
 }
@@ -310,7 +315,7 @@ function askEmail(msg) {
   const i = document.createElement('input'); i.type = 'email'; i.required = true; i.placeholder = 'Email Address'; i.maxLength = 120;
   const b = el('button', 'SIMULAN', 'btn');
   f.append(i, b);
-  f.onsubmit = e => { e.preventDefault(); email = i.value.trim().toLowerCase(); try { sessionStorage.setItem('ke', email); } catch (x) {} load(); };
+  f.onsubmit = e => { e.preventDefault(); email = i.value.trim().toLowerCase(); try { localStorage.setItem('ke', email); } catch (x) {} load(); };
   app.append(st, say, f);
 }
 
@@ -319,7 +324,10 @@ function load() {
   api('demo', { email }).then(r => {
     if (!r.ok) { askEmail(r.error === 'not_found' ? 'Hindi ko po nakita ang email na iyan. Pakisubukan ulit, o mag-sign up muna sa unang page.' : r.error === 'too_many' ? 'Masyadong maraming subok. Subukan ulit mamaya.' : 'May problema po sa koneksyon. Subukan ulit.'); return; }
     if (!r.enabled) { location.replace('thanks.html'); return; }
-    D = r; build(); render();
+    const first_ = D === null;
+    D = r; build();
+    if (first_) { let k = 0; try { k = parseInt(localStorage.getItem('ks') || '0', 10) || 0; } catch (x) {} step = Math.max(0, Math.min(k, S.length - 1)); }
+    render();
   });
 }
 load();

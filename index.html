@@ -166,6 +166,8 @@
 
 <script src="config.js"></script><script src="app.js"></script>
 <script>
+// Naka-sign up na dati? Diretso sa setup page (naaalala doon ang huling step). ?new=1 = gusto ng ibang email.
+try { if (localStorage.getItem('ke') && !/[?&]new=1/.test(location.search)) { location.replace('setup.html'); } } catch (x) {}
 track('index', 'View');
 // Kukunin ang video settings sa Google Sheet. Kung bumagal o pumalya, config.js ang gagamitin para hindi mawala ang video.
 const waitContent = () => Promise.race([
@@ -215,8 +217,12 @@ $('#f').onsubmit = async e => {
   b.disabled = true; b.classList.add('busy'); t.textContent = 'Sending...';
   const r = await api('lead', { firstname: f.firstname.value, email: f.email.value, website: f.website.value });
   if (r.ok && !r.existing) {
-    try { sessionStorage.setItem('kn', f.firstname.value.trim()); sessionStorage.setItem('ke', f.email.value.trim().toLowerCase()); } catch (x) {}
+    try { localStorage.setItem('kn', f.firstname.value.trim()); localStorage.setItem('ke', f.email.value.trim().toLowerCase()); localStorage.removeItem('ks'); } catch (x) {}
     location.href = r.demo ? 'setup.html' : 'thanks.html'; return;
+  }
+  if (r.ok && r.existing && r.demo) {   // naka-register na: ibalik sa setup page
+    try { localStorage.setItem('kn', f.firstname.value.trim()); localStorage.setItem('ke', f.email.value.trim().toLowerCase()); } catch (x) {}
+    location.href = 'setup.html'; return;
   }
   if (r.ok && r.existing) {
     m.className = 'info'; m.style.color = 'var(--blue)';
