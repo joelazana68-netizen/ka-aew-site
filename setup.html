@@ -219,6 +219,48 @@
   .svid .vt:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
   .svid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
   .svid .vc{padding:9px 12px 11px;font-size:13px;color:#4a5a6a;font-weight:600}
+
+  /* ===== Hakbang 8-10: website ng Kobo, report, at alok ===== */
+  .wb{border:1px solid #d6dee6;border-radius:12px;overflow:hidden;background:#fff;margin:14px 0;box-shadow:0 6px 16px rgba(0,40,70,.08);font-size:12px}
+  .wbt{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#eef2f6;border-bottom:1px solid #d6dee6}
+  .wbt i{width:9px;height:9px;border-radius:50%;background:#c3ccd5;flex:0 0 9px}
+  .wbt span{margin-left:6px;flex:1;background:#fff;border-radius:6px;padding:3px 8px;color:#667585;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wbn{display:flex;gap:4px;padding:8px 10px 0;border-bottom:1px solid #e3e9ef;overflow-x:auto}
+  .wbn b{padding:5px 10px;border-radius:6px 6px 0 0;font-weight:700;color:#667585;white-space:nowrap}
+  .wbn b.on{background:var(--blue);color:#fff}
+  .wbn.sub{background:#f7f9fb}
+  .wbn.sub b.on{background:#fff;color:var(--blue);box-shadow:inset 0 -3px 0 var(--g)}
+  .wbb{padding:12px}
+  .wbs{overflow-x:auto}
+  .wbs table{width:100%;border-collapse:collapse}
+  .wbs td{color:#2a3a4a}
+  .wbs th,.wbs td{padding:6px 8px;border-bottom:1px solid #eef1f4;text-align:left;white-space:nowrap}
+  .wbs th{background:#f4f7fa;font-weight:700;color:#3a4a5a}
+  .wbc{display:block;margin-top:8px;color:#667585}
+  .wbr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .wbr span{font-weight:700;color:#3a4a5a}
+  .wbsel{border:2px solid #dbe3ea;border-radius:8px;padding:6px 12px;font-weight:700;background:#fff}
+  .wbx{background:var(--g);color:#fff;border-radius:8px;padding:7px 14px;font-weight:800;box-shadow:0 0 0 4px rgba(47,125,79,.2)}
+  .wbf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px;border:1px dashed #b8c5d1;border-radius:8px;background:#f7fbf8;font-weight:700}
+  .wbdl{background:var(--blue);color:#fff;border-radius:8px;padding:6px 12px;font-weight:800}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .cmp>div{border-radius:12px;padding:12px;font-size:14px}
+  .cmp .old{background:#fff1f1;border:1px solid #f3cccc}
+  .cmp .new{background:#eaf6ee;border:1px solid #bfe3cc}
+  .cmp b{display:block;margin-bottom:6px}
+  .cmp ul{margin:0;padding-left:18px}
+  .cmp li{margin-bottom:3px}
+  .edge{border-left:5px solid var(--g);background:#f1f8f3;border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:14px}
+  .edge b{color:var(--gd)}
+  .opt{position:relative;border:2px solid #dbe3ea;border-radius:14px;padding:16px;margin:16px 0;background:#fff}
+  .opt.pro{border-color:var(--g);box-shadow:0 8px 22px rgba(47,125,79,.18)}
+  .opt .tag{position:absolute;top:-11px;left:14px;background:var(--g);color:#fff;font:800 11px Inter,sans-serif;padding:3px 10px;border-radius:99px}
+  .opt h3{margin:0 0 4px;color:var(--blue);font-size:18px}
+  .opt p{margin:0 0 8px;font-size:14px}
+  .opt ul{padding-left:20px;margin:8px 0 12px;font-size:14px}
+  .opt li{margin-bottom:3px}
+  .opt .sm{display:block;margin-top:10px;font-size:13px;text-align:center}
+  @media(max-width:420px){.cmp{grid-template-columns:1fr}}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
@@ -318,6 +360,33 @@ function steps(list) { const o = el('ol', '', 'how'); list.forEach(x => o.append
 function tip(t) { return el('div', t, 'tip'); }
 function link(text, href, cls) { const a = el('a', text, cls || 'btn green'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
+
+/* ---------- Hakbang 8-10: helpers ---------- */
+function safeUrl(u, fb) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : fb; }
+function trk(a, act) { a.addEventListener('click', () => track('setup', act)); return a; }
+function bullets(list) { const u = document.createElement('ul'); list.forEach(x => u.append(el('li', x))); return u; }
+// Pekeng browser window ng KoboToolbox (para alam nila kung ano ang hahanapin)
+function webMock(kind) {
+  const w = mk('div', 'wb'), t = mk('div', 'wbt');
+  t.append(mk('i'), mk('i'), mk('i'), mk('span', '', 'kf.kobotoolbox.org'));
+  const n = mk('div', 'wbn'); ['SUMMARY', 'FORM', 'DATA', 'SETTINGS'].forEach(x => n.append(mk('b', x === 'DATA' ? 'on' : '', x)));
+  const s2 = mk('div', 'wbn sub'); ['Table', 'Reports', 'Gallery', 'Downloads', 'Map'].forEach(x => s2.append(mk('b', (kind === 'table' ? x === 'Table' : x === 'Downloads') ? 'on' : '', x)));
+  w.append(t, n, s2);
+  const b = mk('div', 'wbb');
+  if (kind === 'table') {
+    const sc = mk('div', 'wbs'), tb = document.createElement('table');
+    [['Farmer', 'Barangay', 'Laki (ha)', 'Petsa'], ['Juan D.', 'San Isidro', '1.5', 'Dec 3'], ['Maria S.', 'Poblacion', '0.8', 'Dec 3'], ['Pedro R.', 'Bagong Silang', '2.0', 'Dec 2']].forEach((r, i) => {
+      const tr = document.createElement('tr'); r.forEach(c => { const td = document.createElement(i ? 'td' : 'th'); td.textContent = c; tr.append(td); }); tb.append(tr);
+    });
+    sc.append(tb); b.append(sc, mk('small', 'wbc', 'Halimbawa lang ng itsura. Ang bawat row ay isang form na ipinadala mula sa phone.'));
+  } else {
+    const r = mk('div', 'wbr'); r.append(mk('span', '', 'Select export type'), mk('div', 'wbsel', 'XLS ▾'), mk('div', 'wbx', 'EXPORT'));
+    const f = mk('div', 'wbf'); f.append(mk('span', '', '📄 Ka-AEW report (.xlsx)'), mk('div', 'wbdl', 'Download'));
+    b.append(r, f, mk('small', 'wbc', 'Halimbawa lang ng itsura. Pagkatapos ng EXPORT, lalabas ang Download.'));
+  }
+  w.append(b); return w;
+}
+
 /* ---------- mga screen ng pekeng phone ---------- */
 const btn = (t, tg) => mk('div', 'pb', t, tg);
 const bar = t => mk('div', 'ab', t);
@@ -359,7 +428,7 @@ function build() {
     sc('Ituro ang camera sa QR code na nasa ibang device. Kusa itong babasahin.', scan), sc('Lalabas ang project. Tapos na ang login, walang i-type!', () => done('Project added'))];
   S = [
     { key: 'welcome', title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ituturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
-      body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('5 hakbang lang: Install, Login, Kunin ang Form, Sagutan, Send.')); return n; } },
+      body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('Unang 5 hakbang: Install, Login, Kunin ang Form, Sagutan, Send. Pagkatapos, makikita natin ang report sa laptop at kung paano ito pinapabilis ng AI.')); return n; } },
     { key: 'step1', title: 'Step 1: I-install ang KoboCollect', say: 'Panoorin ninyo ang daliri ko. Doon po tayo magta-tap.',
       scenes: [sc('Sa Play Store, i-tap ang asul na Install button.', gpInstall), sc('Lalabas ang “Pending…”. Hintayin lang.', () => gpWait('Pending…')), sc('Nagda-download na (mga 16 MB). Hintayin hanggang matapos.', () => gpWait('38% of 16.30 MB')), sc('Lalabas ang “Installation completed”. I-tap ang Open.', installed)],
       body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang asul na Install. Hintayin ang Pending at download (mga 16 MB).', 'Kapag lumabas ang "Installation completed", i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Iba-iba ang itsura ng "Installation completed" depende sa brand ng phone. Kung wala, i-tap lang ang Open sa Play Store. Hindi lumabas? I-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
@@ -396,8 +465,55 @@ function build() {
       scenes: [sc('I-tap ang Send Finalized Form.', () => menu('Send Finalized Form')), sc('Lagyan ng check ang form mo.', () => list('Send Finalized Form', { chk: true })),
         sc('I-tap ang Send Selected.', () => list('Send Finalized Form', { on: true, btn: 'Send Selected' })), sc('Success! Nasa laptop na ang report mo.', () => done('Success'))],
       body: () => [steps(['Siguraduhing may internet (Wi-Fi o data).', 'Sa main menu, i-tap ang Send Finalized Form.', 'Piliin ang form mo at i-tap ang Send Selected.']), tip('Kapag lumabas ang "Success", tapos ka na. Ganyan din ang gagawin mo sa totoong field work.')] },
-    { key: 'done', title: 'Congratulations!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
-      body: () => { const n = [link('TINGNAN ANG BLUEPRINT', 'blueprint.html')]; if (D.webform) n.push(link('Subukan sa Browser (para sa iPhone o walang Android)', D.webform, 'btn')); n.push(link('Gumawa ng sarili mong form (AI Form Maker)', 'formmaker.html', 'btn')); n.forEach(a => { a.style.marginTop = '10px'; }); return n; } }
+    { key: 'done', title: 'Natapos ang Part sa Phone!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. Pero hindi pa po tayo tapos. Tingnan naman natin kung saan napunta ang ipinadala ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
+      body: () => { const n = [tip('Nasa laptop na ang report mo. Pindutin ang NEXT para makita kung paano.')]; if (D.webform) n.push(link('Subukan sa Browser (para sa iPhone o walang Android)', D.webform, 'btn')); n.forEach(x => { x.style.marginTop = '10px'; }); return n; } },
+    { key: 'web', title: 'Tingnan ang Data sa KoboToolbox', say: 'Ngayon, lumipat tayo sa laptop o sa browser. Buksan natin ang website ng KoboToolbox at makikita ninyo ang ipinadala ninyo. Malinis na table na, at wala nang encode!',
+      body: () => {
+        const web = safeUrl(D.kobo_web, 'https://kf.kobotoolbox.org');
+        const go = trk(link('BUKSAN ANG KOBOTOOLBOX WEBSITE', web), 'Open KoboToolbox'); go.style.margin = '12px 0';
+        return [
+          steps(['Pindutin ang berdeng button sa ibaba para buksan ang KoboToolbox website.', 'Mag-login gamit ang demo account. I-Copy ang username at password sa ibaba.', 'Sa listahan ng projects, i-click ang “' + form + '”.', 'I-click ang tab na DATA, tapos ang Table. Nandiyan na ang ipinadala mo kanina.', 'Subukan din ang Map para makita ang GPS location (kung may GPS ang form).']),
+          copyRow('Username', D.username), copyRow('Password', D.password), go, webMock('table'),
+          tip('Iisang demo account ang gamit ng lahat, kaya baka makita mo rin ang entries ng iba. Okay lang iyon. Sa sarili mong account, ikaw lang ang makakakita ng data mo.')
+        ];
+      } },
+    { key: 'report', title: 'I-download ang Report', say: 'Isang click lang, may Excel report na kayo! Ito ang pinakamalaking pagkakaiba kumpara sa papel at notebook.',
+      body: () => {
+        const n = [steps(['Sa project mo, i-click ang DATA, tapos Downloads.', 'Sa Select export type, piliin ang XLS.', 'I-click ang EXPORT at maghintay ng ilang segundo.', 'Pindutin ang Download. Bukas na sa Excel ang report mo, ready for print.']), webMock('download')];
+        const c = mk('div', 'cmp'), o = mk('div', 'old'), nw = mk('div', 'new');
+        o.append(mk('b', '', 'Dati (papel)'), bullets(['Sulat sa notebook sa field', 'Encode sa laptop sa gabi', 'Ayusin ang mga mali', 'Saka pa lang ma-print']));
+        nw.append(mk('b', '', 'Ngayon (Kobo)'), bullets(['Sagot sa phone, kahit walang signal', 'Send pag-uwi', 'Download ang XLS (1 click)', 'Print agad']));
+        c.append(o, nw); n.push(c);
+        const e = mk('div', 'edge');
+        e.append(mk('b', '', 'Mas mabilis pa: Web App. '), document.createTextNode('Ang simpleng KoboCollect na makikita sa YouTube ay hanggang download lang. Sa form na may web app integration, kusa nang lumalabas ang data sa report page pagkatapos mag-send, kaya hindi mo na kailangang mag-download at mag-ayos pa.'));
+        n.push(e);
+        if (D.webapp && safeUrl(D.webapp, '')) n.push(trk(link('TINGNAN ANG DEMO WEB APP', safeUrl(D.webapp, '')), 'Open Demo WebApp'));
+        else n.push(tip('Gusto mong makita ang demo web app? I-message si Sir Joel at ipapakita niya.'));
+        return n;
+      } },
+    { key: 'offer', title: 'Ano ang Susunod Para sa Iyo?', say: 'Nakita n’yo na po ang buong takbo, mula phone hanggang report. Ang tanong na lang: paano kayo magkakaroon nito para sa sarili ninyong trabaho? Dalawa po ang pwede ninyong piliin.',
+      body: () => {
+        const n = [];
+        const why = mk('div', 'edge');
+        why.append(mk('b', '', 'Bakit mas mabilis ito: '), document.createTextNode('Sa YouTube, tuturuan kang gumawa ng form mula sa wala at mahirap itong sundan. Dito, ilalagay mo lang ang idea mo, ang AI ang gagawa ng form, i-a-upload mo lang, at may web app pang kasama kung kailangan.'));
+        n.push(why);
+        // Option 1: libre
+        const o1 = mk('div', 'opt'); o1.append(mk('h3', '', 'Option 1: Gawin Mo Mismo (Libre)'), mk('p', '', 'Para sa gustong matuto at may oras.'),
+          bullets(['Libreng video tutorials', 'Libreng e-book, step-by-step', 'AI Form Maker para sa unang draft ng form mo']));
+        o1.append(trk(link('PANOORIN ANG LIBRENG TUTORIALS AT E-BOOK', safeUrl(D.free_link, 'thanks.html')), 'Offer: Free'));
+        const sm = link('Gusto ng kumpletong e-book at video vault? Tingnan ang Blueprint', 'blueprint.html', 'sm'); o1.append(trk(sm, 'Offer: Blueprint'));
+        n.push(o1);
+        // Option 2: ipagawa
+        const o2 = mk('div', 'opt pro'); o2.append(mk('span', 'tag', 'PARA SA WALANG ORAS'), mk('h3', '', 'Option 2: Ipagawa kay Sir Joel'), mk('p', '', 'Wala ka nang gagawin. Ibibigay ko ang form na ready nang gamitin.'),
+          bullets(['Ready-made na form na may web app integration', 'Custom na form para sa program o trabaho mo', 'Report page na kusang napupunan ng data', 'Setup at pagtuturo hanggang gumana sa phone mo']));
+        o2.append(mk('p', '', 'Ang bayad ay depende sa ipapagawa. May quote muna bago ka magbayad, at libre ang magtanong.'));
+        o2.append(copyRow('I-copy ito at i-paste sa Messenger', 'Hi Sir Joel, galing po ako sa Ka-AEW demo. Gusto ko pong ipagawa ang Kobo form na may web app para sa: [isulat dito ang trabaho/program]. Magkano po ang quote?'));
+        const q = trk(link('MAG-MESSAGE PARA SA QUOTE', K.MESSENGER), 'Offer: Quote'); q.style.marginTop = '10px'; o2.append(q);
+        const fm = trk(link('Gumawa muna ng libreng draft sa AI Form Maker', 'formmaker.html', 'sm'), 'Offer: FormMaker'); o2.append(fm);
+        n.push(o2);
+        n.push(tip('May tanong bago pumili? I-click ang 💬 sa kanang baba.'));
+        return n;
+      } }
   ];
 }
 
