@@ -261,6 +261,28 @@
   .opt li{margin-bottom:3px}
   .opt .sm{display:block;margin-top:10px;font-size:13px;text-align:center}
   @media(max-width:420px){.cmp{grid-template-columns:1fr}}
+  /* ===== v6: mas madaling sundan ===== */
+  ol.how li{font-size:17px;line-height:1.5;padding-top:12px;padding-bottom:12px}
+  .k{display:inline-block;background:#e6f1fb;color:#0b3a5e;border-bottom:2px solid #9cc4e6;border-radius:6px;padding:0 7px;font-weight:800;line-height:1.45}
+  .tip .k,.edge .k,.helpbox .k{font-size:inherit}
+  .goal{margin:2px 0 12px;padding:10px 14px;border-radius:12px;background:#eaf3fb;color:#0b3a5e;font-size:15px;font-weight:700;border:1px solid #cfe2f3}
+  .okbox{margin:14px 0 6px;padding:12px 14px;border-radius:12px;background:#eaf6ee;border:1.5px solid #9fd3b3;color:#14532d;font-size:15px;font-weight:700}
+  .okbox .k{background:#fff;border-color:#9fd3b3;color:#14532d}
+  .helpbox{margin:10px 0;border:1px solid #f1d9a0;border-radius:12px;background:#fffaf0;padding:0 14px}
+  .helpbox summary{cursor:pointer;padding:12px 0;font-weight:800;color:#7a5200;font-size:15px}
+  .helpbox ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+  .helpbox li{margin-bottom:7px;line-height:1.45}
+  .prep{margin:14px 0;padding:14px;border-radius:14px;background:#fff;border:1px solid #e6ecf1;box-shadow:0 2px 8px rgba(0,40,70,.06)}
+  .prep .pt{font-weight:800;color:#0b3a5e;font-size:15px;margin:2px 0 8px}
+  .pr3{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .pr3 span{padding:8px 12px;border-radius:999px;background:#eaf6ee;border:1px solid #bfe3cc;font-weight:700;font-size:14px;color:#14532d}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .rs{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:12px;background:#f4f8fb;text-align:center;font-size:12px;font-weight:700;color:#25506f}
+  .rs i{font-style:normal;width:26px;height:26px;line-height:26px;border-radius:50%;background:linear-gradient(180deg,#43a76c,#2f7d4f);color:#fff;font-weight:800;font-size:13px}
+  .nav button{min-height:54px}
+  .cp{padding:12px 14px}
+  .cp b{font-size:16px}
+  .link-big{font-size:17px}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
@@ -356,15 +378,21 @@ function copyRow(label, val) {
   }
   return d;
 }
-function steps(list) { const o = el('ol', '', 'how'); list.forEach(x => o.append(el('li', x))); return o; }
-function tip(t) { return el('div', t, 'tip'); }
+function rich(p, t) {   // ang nasa loob ng “ ” o " " ay nagiging highlighted na pangalan ng button
+  const re = /“([^”]+)”|"([^"]+)"/g; t = String(t); let i = 0, m;
+  while ((m = re.exec(t))) { if (m.index > i) p.append(document.createTextNode(t.slice(i, m.index))); p.append(el('b', m[1] || m[2], 'k')); i = re.lastIndex; }
+  if (i < t.length) p.append(document.createTextNode(t.slice(i)));
+  return p;
+}
+function steps(list) { const o = el('ol', '', 'how'); list.forEach(x => o.append(rich(el('li'), x))); return o; }
+function tip(t) { return rich(el('div', '', 'tip'), t); }
 function link(text, href, cls) { const a = el('a', text, cls || 'btn green'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
 
 /* ---------- Hakbang 8-10: helpers ---------- */
 function safeUrl(u, fb) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : fb; }
 function trk(a, act) { a.addEventListener('click', () => track('setup', act)); return a; }
-function bullets(list) { const u = document.createElement('ul'); list.forEach(x => u.append(el('li', x))); return u; }
+function bullets(list) { const u = document.createElement('ul'); list.forEach(x => u.append(rich(el('li'), x))); return u; }
 // Pekeng browser window ng KoboToolbox (para alam nila kung ano ang hahanapin)
 function webMock(kind) {
   const w = mk('div', 'wb'), t = mk('div', 'wbt');
@@ -428,10 +456,11 @@ function build() {
     sc('Ituro ang camera sa QR code na nasa ibang device. Kusa itong babasahin.', scan), sc('Lalabas ang project. Tapos na ang login, walang i-type!', () => done('Project added'))];
   S = [
     { key: 'welcome', title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ituturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
-      body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('Unang 5 hakbang: Install, Login, Kunin ang Form, Sagutan, Send. Pagkatapos, makikita natin ang report sa laptop at kung paano ito pinapabilis ng AI.')); return n; } },
+      body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(prepBox());
+      n.push(tip('Pagkatapos ng 5 hakbang sa phone, makikita natin ang report mo sa laptop at kung paano ito pinapabilis ng AI.')); return n; } },
     { key: 'step1', title: 'Step 1: I-install ang KoboCollect', say: 'Panoorin ninyo ang daliri ko. Doon po tayo magta-tap.',
       scenes: [sc('Sa Play Store, i-tap ang asul na Install button.', gpInstall), sc('Lalabas ang “Pending…”. Hintayin lang.', () => gpWait('Pending…')), sc('Nagda-download na (mga 16 MB). Hintayin hanggang matapos.', () => gpWait('38% of 16.30 MB')), sc('Lalabas ang “Installation completed”. I-tap ang Open.', installed)],
-      body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang asul na Install. Hintayin ang Pending at download (mga 16 MB).', 'Kapag lumabas ang "Installation completed", i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Iba-iba ang itsura ng "Installation completed" depende sa brand ng phone. Kung wala, i-tap lang ang Open sa Play Store. Hindi lumabas? I-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
+      body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang asul na “Install”. Hintayin ang Pending at download (mga 16 MB).', 'Kapag lumabas ang "Installation completed", i-tap ang “Open”.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Iba-iba ang itsura ng "Installation completed" depende sa brand ng phone. Kung wala, i-tap lang ang Open sa Play Store. Hindi lumabas? I-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
     { key: 'step2', title: 'Step 2: Ilagay ang Login', say: 'Ngayon, ikokonekta natin ang app sa demo account.',
       get scenes() { return qrMode ? QRS : TYPED; },
       body: () => {
@@ -454,17 +483,17 @@ function build() {
     { key: 'step3', title: 'Step 3: Kunin ang Demo Form', say: 'Ito ang "catching the flying form". Kailangan pa ng internet dito.',
       scenes: [sc('I-tap ang Get Blank Form.', () => menu('Get Blank Form')), sc('Lagyan ng check ang form.', () => list('Get Blank Form', { chk: true })),
         sc('Tapos i-tap ang Get Selected.', () => list('Get Blank Form', { on: true, btn: 'Get Selected' })), sc('Kapag lumabas ang "Successful", nakuha na ang form!', () => done('Successful'))],
-      body: () => [steps(['Sa main menu, i-tap ang Get Blank Form.', 'Lagyan ng check ang form na "' + form + '".', 'I-tap ang Get Selected. Hintaying lumabas ang "Successful".'])] },
+      body: () => [steps(['Sa main menu, i-tap ang “Get Blank Form”.', 'Lagyan ng check ang form na "' + form + '".', 'I-tap ang “Get Selected”. Hintaying lumabas ang "Successful".'])] },
     { key: 'step4', title: 'Step 4: Sagutan ang Form', say: 'Ito na ang totoong gamit sa field. Kahit walang signal, gagana ito.',
       scenes: [sc('I-tap ang Fill Blank Form.', () => menu('Fill Blank Form')), sc('Piliin ang form na kinuha natin.', pick),
         sc('Sa GPS question, i-tap ang Start GeoPoint at tumayo nang 10 segundo.', () => kids(mk('div'), bar('Farm Visit'), mk('div', 'q', 'GPS ng farm'), btn('Start GeoPoint', true))),
         sc('Sa dulo, lagyan ng check ang Finalize.', () => list('Save Form', { chk: true, name: 'Finalize' })),
         sc('Tapos i-tap ang Save Form and Exit.', () => list('Save Form', { on: true, name: 'Finalize', btn: 'Save Form and Exit' }))],
-      body: () => [steps(['Sa main menu, i-tap ang Fill Blank Form, tapos piliin ang "' + form + '".', 'Sagutan ang bawat tanong. Swipe pakaliwa para sa susunod.', 'Sa GPS question: i-tap ang Start GeoPoint, tumayo nang 10 segundo, tapos Save Point.', 'Sa litrato: i-tap ang camera icon at kumuha ng picture. Kapag tinanong, i-tap ang Allow.', 'Sa dulo, lagyan ng check ang "Finalize" at i-tap ang Save Form and Exit.'])] },
+      body: () => [steps(['Sa main menu, i-tap ang “Fill Blank Form”, tapos piliin ang "' + form + '".', 'Sagutan ang bawat tanong. Swipe pakaliwa para sa susunod.', 'Sa GPS question: i-tap ang “Start GeoPoint”, tumayo nang 10 segundo, tapos “Save Point”.', 'Sa litrato: i-tap ang camera icon at kumuha ng picture. Kapag tinanong, i-tap ang Allow.', 'Sa dulo, lagyan ng check ang "Finalize" at i-tap ang “Save Form and Exit”.'])] },
     { key: 'step5', title: 'Step 5: I-send ang Form', say: 'Last step na po! Ito ang "Bank" phase. Lilipad na ang report mula sa phone.',
       scenes: [sc('I-tap ang Send Finalized Form.', () => menu('Send Finalized Form')), sc('Lagyan ng check ang form mo.', () => list('Send Finalized Form', { chk: true })),
         sc('I-tap ang Send Selected.', () => list('Send Finalized Form', { on: true, btn: 'Send Selected' })), sc('Success! Nasa laptop na ang report mo.', () => done('Success'))],
-      body: () => [steps(['Siguraduhing may internet (Wi-Fi o data).', 'Sa main menu, i-tap ang Send Finalized Form.', 'Piliin ang form mo at i-tap ang Send Selected.']), tip('Kapag lumabas ang "Success", tapos ka na. Ganyan din ang gagawin mo sa totoong field work.')] },
+      body: () => [steps(['Siguraduhing may internet (Wi-Fi o data).', 'Sa main menu, i-tap ang “Send Finalized Form”.', 'Piliin ang form mo at i-tap ang “Send Selected”.']), tip('Kapag lumabas ang "Success", tapos ka na. Ganyan din ang gagawin mo sa totoong field work.')] },
     { key: 'done', title: 'Natapos ang Part sa Phone!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. Pero hindi pa po tayo tapos. Tingnan naman natin kung saan napunta ang ipinadala ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
       body: () => { const n = [tip('Nasa laptop na ang report mo. Pindutin ang NEXT para makita kung paano.')]; if (D.webform) n.push(link('Subukan sa Browser (para sa iPhone o walang Android)', D.webform, 'btn')); n.forEach(x => { x.style.marginTop = '10px'; }); return n; } },
     { key: 'hakbang8', title: 'Tingnan ang Data sa KoboToolbox', say: 'Ngayon, lumipat tayo sa laptop o sa browser. Buksan natin ang website ng KoboToolbox at makikita ninyo ang ipinadala ninyo. Malinis na table na, at wala nang encode!',
@@ -663,6 +692,41 @@ function refreshVid() {
   if (v.caption) card.append(el('div', v.caption, 'vc'));
   box.append(card);
 }
+/* ---------- gabay: layunin, tamang resulta, at tulong sa bawat hakbang ---------- */
+const GUIDE = {
+  step1: { goal: 'Mailagay ang KoboCollect sa phone mo.', ok: 'Nakabukas na ang KoboCollect at nakikita mo ang “Collect data anywhere”.',
+    help: ['Hindi makita sa Play Store? I-search ang “KoboCollect”.', 'Android phone lang ang app. Kung iPhone ka, laktawan hanggang sa dulo at gamitin ang “Subukan sa Browser”.', 'Hindi gumagana ang Install? Siguraduhing may internet at may espasyo sa phone (mga 16 MB).'] },
+  step2: { goal: 'Makapasok sa demo account.', ok: 'Walang lumabas na Error at nakikita mo ang main menu na may “Get Blank Form”.',
+    help: ['May Error? I-Copy ulit ang tatlong detalye sa halip na i-type. Isang maling letra o espasyo ay hindi gagana.', 'Siguraduhing nasa “Manually enter project details” ka, hindi sa “Try a demo”.', 'Nahihirapan pa rin? I-tap ang 💬 sa kanang baba at magtanong.'] },
+  step3: { goal: 'Makuha ang practice form sa phone mo.', ok: 'Lumabas ang “Successful”.',
+    help: ['Kailangan ng internet (Wi-Fi o data) sa hakbang na ito.', 'Walang form sa listahan? Balikan ang Step 2 at siguraduhing tama ang login.', 'Hindi pa rin? I-tap ang 💬 at magtanong.'] },
+  step4: { goal: 'Sagutan ang practice form na parang nasa field ka.', ok: 'Nai-save mo ang form na may check sa “Finalize”.',
+    help: ['Matagal ang GPS? Pumunta sa bukas na lugar at maghintay ng 10 segundo bago i-tap ang “Save Point”.', 'Humingi ng permiso sa camera o location? I-tap ang “Allow”.', 'Hindi lumabas ang form sa Send mamaya? Malamang hindi nalagyan ng check ang “Finalize”. Buksan ulit ang form at lagyan.'] },
+  step5: { goal: 'Maipadala ang sagot mo papunta sa server.', ok: 'Lumabas ang “Success”.',
+    help: ['Walang internet? Hintayin ang Wi-Fi o data, tapos subukan ulit. Ligtas ang data mo sa phone.', 'Walang form sa listahan? Balikan ang Step 4 at lagyan ng check ang “Finalize”.'] },
+  hakbang8: { goal: 'Makita sa laptop ang ipinadala mo.', ok: 'Nakita mo ang sagot mo sa Table ng tab na “DATA”.',
+    help: ['Wala pa ang entry mo? Maghintay ng ilang segundo at i-refresh ang page.', 'Hindi makapag-login? I-Copy ang username at password sa itaas.'] },
+  hakbang9: { goal: 'Gawing Excel report ang data.', ok: 'Nabuksan mo ang XLS file sa Excel.',
+    help: ['Walang Download button? Hintayin munang matapos ang “EXPORT”.'] }
+};
+function goalNode(k) { const g = GUIDE[k]; if (!g) return document.createDocumentFragment(); return rich(el('div', '', 'goal'), '🎯 Layunin: ' + g.goal); }
+function checkNode(k) { const g = GUIDE[k]; if (!g) return document.createDocumentFragment(); return rich(el('div', '', 'okbox'), '✔ Tama ito kung: ' + g.ok); }
+function helpNode(k) {
+  const g = GUIDE[k]; if (!g) return document.createDocumentFragment();
+  const d = el('details', '', 'helpbox'); d.append(el('summary', 'Nagka-problema? Tingnan dito'), bullets(g.help));
+  d.ontoggle = () => { if (d.open) track('setup', 'Help ' + k); };
+  return d;
+}
+function prepBox() {
+  const d = el('div', '', 'prep');
+  d.append(el('div', 'Ihanda muna (3 bagay):', 'pt'));
+  const r = el('div', '', 'pr3'); ['📱 Android phone', '🌐 Internet (Wi-Fi o data)', '⏱ 10 minuto'].forEach(x => r.append(el('span', x)));
+  d.append(r, el('div', 'Ang gagawin natin:', 'pt'));
+  const rd = el('div', '', 'road'); ['I-install', 'Login', 'Kunin ang form', 'Sagutan', 'I-send', 'Tingnan ang report'].forEach((x, i) => { const c = el('div', '', 'rs'); c.append(el('i', String(i + 1)), el('span', x)); rd.append(c); });
+  d.append(rd);
+  return d;
+}
+
 function render() {
   run++; saveStep(); stopSpeak();
   const dir = step >= prevStep ? 1 : -1; prevStep = step;
@@ -689,10 +753,11 @@ function render() {
   }
   say.append(hint);
   const sv = el('div'); sv.id = 'svid';
-  app.append(st, say, sv, el('h2', s.title, 'st'));
+  app.append(st, say, sv, el('h2', s.title, 'st'), goalNode(s.key));
   refreshVid();
   clearTimeout(idleT); idleT = setTimeout(() => { const hh = $('#hint'), c = $('#char'); if (hh) { hh.style.display = 'block'; if (CAN && V && AU.paused) speak(hh.textContent); } if (c && !s.mode) { c.classList.add('wave'); setTimeout(() => c.classList.remove('wave'), 3500); } }, 30000);
   s.body().forEach(n => app.append(n));
+  app.append(checkNode(s.key), helpNode(s.key));
   if (s.scenes) app.append(tip('Maaaring bahagyang iba ang itsura ng app sa phone mo. Sundan ang mga salita sa itaas kung hindi magkapareho.'));
   const nav = el('div', '', 'nav');
   if (step > 0) { const b = el('button', '← Balik', 'bk'); b.onclick = () => { step--; render(); window.scrollTo(0, 0); }; nav.append(b); }
