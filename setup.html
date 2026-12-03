@@ -5,42 +5,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  body{background:linear-gradient(180deg,#e6f0f8 0%,#f4f6ef 60%,#f6ecd0 100%);min-height:100vh;padding:14px}
+  :root{--g:#2f7d4f;--gd:#256640}
+  body{background:linear-gradient(180deg,#dcecf7 0%,#f1f5ea 55%,#f6ecd0 100%);min-height:100vh;padding:12px}
   .wrap{max-width:560px;margin:0 auto}
-  .panel{background:#fffdf7;border-radius:20px;padding:22px 22px 26px;box-shadow:0 18px 50px rgba(0,74,128,.16)}
-  .bar{display:flex;gap:6px;margin:0 0 16px}
-  .bar i{flex:1;height:6px;border-radius:3px;background:#d5dde5}
-  .bar i.on{background:#2f7d4f}
-  .guide{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
-  .avatar{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:#fff3cf;border:3px solid #2f7d4f;overflow:hidden}
-  .say{position:relative;flex:1;background:#eef7f0;border:1px solid #cfe5d5;border-radius:14px;padding:12px 14px;font-size:15px}
-  .say::before{content:"";position:absolute;left:-8px;top:24px;border:8px solid transparent;border-left:0;border-right-color:#cfe5d5}
-  .say small{display:block;font-weight:800;color:#2f7d4f;margin-bottom:4px}
+  .panel{background:#fffdf7;border-radius:22px;padding:18px 18px 24px;box-shadow:0 18px 50px rgba(0,74,128,.16)}
+  .bar{display:flex;gap:5px;margin:0 0 12px}
+  .bar i{flex:1;height:7px;border-radius:4px;background:#d5dde5;transition:background .3s}
+  .bar i.on{background:var(--g)}
+  .cnt{font-size:13px;font-weight:700;color:#667585;margin:0 0 6px}
+
+  /* STAGE: character + phone */
+  .stage{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:12px 4px 8px;border-radius:16px;background:radial-gradient(circle at 30% 80%,#e3f1e7 0,#eef6f0 60%,#f7fbf8 100%)}
+  .char{flex:0 0 138px;width:138px}
+  .stage.solo .char{flex-basis:200px;width:200px;margin:0 auto}
+  .char svg{width:100%;height:auto;overflow:visible;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  #arm{transform-origin:86px 90px;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+  .char.wave #arm{animation:wv .7s ease-in-out infinite alternate}
+  @keyframes wv{from{transform:rotate(-95deg)}to{transform:rotate(-55deg)}}
+  .char.cheer svg{animation:jump .6s ease-in-out infinite}
+  @keyframes jump{50%{transform:translateY(-14px)}}
+  #mouth{transform-origin:60px 63px}
+  .char.talk #mouth{animation:tk .22s ease-in-out infinite alternate}
+  @keyframes tk{from{transform:scaleY(.4)}to{transform:scaleY(1.7)}}
+
+  .phone{position:relative;flex:0 0 188px;width:188px;height:330px;background:#1b2530;border-radius:26px;padding:10px 7px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+  .phone::before{content:"";position:absolute;top:4px;left:50%;width:44px;height:4px;margin-left:-22px;border-radius:3px;background:#3b4856}
+  .scr{height:100%;background:#fff;border-radius:16px;overflow:hidden;font-size:12px;color:#1a202c;position:relative}
+  .scr.in>div{animation:fi .35s ease}
+  @keyframes fi{from{opacity:0}to{opacity:1}}
+  .ab{background:#00487d;color:#fff;padding:11px 10px;font-weight:700;font-size:13px}
+  .row{display:flex;align-items:center;gap:8px;padding:12px 10px}
+  .ic{width:34px;height:34px;border-radius:9px;background:#f5a623;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .row small{display:block;color:#667585}
+  .pb{margin:10px;padding:10px;border-radius:8px;background:#2f7d4f;color:#fff;text-align:center;font-weight:700}
+  .pb.hit,.mi.hit,.cb.hit{box-shadow:0 0 0 3px #ffd34d;background-color:#ffe9a6}
+  .pb.hit{color:#1a202c}
+  .mi{padding:12px 10px;border-bottom:1px solid #eee;font-weight:600;border-radius:6px}
+  .mi.row{display:flex}
+  .cb{flex:0 0 18px;width:18px;height:18px;border:2px solid #7c8b99;border-radius:4px;font-size:13px;line-height:14px;text-align:center;color:#fff}
+  .cb.on{background:#2f7d4f;border-color:#2f7d4f}
+  .fd{margin:8px 10px 0;padding:6px 8px;border:1px solid #cfd9e2;border-radius:6px}
+  .fd small{display:block;color:#667585;font-size:10px}
+  .pr{margin:16px 12px;height:10px;border-radius:5px;background:#e3e8ee;overflow:hidden}
+  .pr i{display:block;height:100%;background:#2f7d4f;animation:ld 1.5s linear forwards}
+  @keyframes ld{from{width:0}to{width:100%}}
+  .ok{margin:70px 12px 0;text-align:center;font-weight:800;font-size:15px;color:#256640}
+  .q{padding:14px 10px 4px;font-weight:700}
+
+  #fin{position:absolute;z-index:5;left:80%;top:105%;font-size:34px;line-height:1;transform:translate(-50%,-8%);transition:left 1s cubic-bezier(.4,.1,.2,1),top 1s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));pointer-events:none}
+  #rip{position:absolute;z-index:4;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #ffb400;opacity:0;pointer-events:none}
+  #rip.go{animation:rp .7s ease-out}
+  @keyframes rp{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(4.2)}}
+
+  .say{position:relative;background:#eef7f0;border:1px solid #cfe5d5;border-radius:14px;padding:11px 14px;margin:14px 0 6px;font-size:16px;font-weight:600;min-height:62px}
+  .say::before{content:"";position:absolute;top:-9px;left:60px;border:9px solid transparent;border-top:0;border-bottom-color:#cfe5d5}
+  .say small{display:block;font-weight:800;color:var(--g);margin-bottom:3px;font-size:12px}
   .say p{margin:0}
-  h2.st{font-size:20px;margin:6px 0 10px}
-  ol.how{padding-left:20px;margin:0 0 12px}
-  ol.how li{margin-bottom:8px}
+  h2.st{font-size:20px;margin:16px 0 8px}
+  ol.how{padding-left:22px;margin:0 0 12px}
+  ol.how li{margin-bottom:9px}
   .cp{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f2f5f8;border-radius:10px;padding:10px 12px;margin:8px 0}
   .cp small{display:block;color:#667585;font-size:12px}
   .cp b{word-break:break-all}
-  .cpb{flex:0 0 auto;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:8px 12px;font:700 13px Inter,sans-serif;cursor:pointer}
+  .cpb{flex:0 0 auto;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:9px 13px;font:700 13px Inter,sans-serif;cursor:pointer}
   .nav{display:flex;gap:10px;margin-top:18px}
   .nav button{flex:1;padding:15px;border:0;border-radius:12px;font:800 16px Inter,sans-serif;cursor:pointer}
-  .nav .nx{background:#2f7d4f;color:#fff;box-shadow:0 4px 0 #256640}
-  .nav .bk{flex:0 0 32%;background:#fff;border:2px solid #cfd9e2;color:#25506f}
+  .nav .nx{background:var(--g);color:#fff;box-shadow:0 4px 0 var(--gd)}
+  .nav .nx:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
+  .nav .bk,.nav .rp{flex:0 0 28%;background:#fff;border:2px solid #cfd9e2;color:#25506f}
   .tip{background:#fff8e1;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+  @media(max-width:400px){.char{flex-basis:104px;width:104px}.phone{flex-basis:176px;width:176px;height:316px}}
+  @media(prefers-reduced-motion:reduce){.char svg,.char.wave #arm,.char.cheer svg{animation:none}}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
 <script src="config.js"></script><script src="app.js"></script>
 <script>
 track('setup', 'View');
-const NAME = 'Kuya Kobo';          // palitan kung iba ang gusto mong pangalan ng character
+const NAME = 'Kuya Kobo';
 const PLAYSTORE = 'https://play.google.com/store/apps/details?id=org.koboc.collect.android';
-const AVATAR = '<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#fff3cf"/><path d="M12 80c2-16 14-22 28-22s26 6 28 22z" fill="#2f7d4f"/><circle cx="40" cy="38" r="17" fill="#f1c08e"/><ellipse cx="40" cy="26" rx="30" ry="7" fill="#e3b457"/><path d="M24 26c0-14 8-18 16-18s16 4 16 18z" fill="#f0c968"/><rect x="24" y="22" width="32" height="4" fill="#2f7d4f"/><circle cx="33" cy="40" r="2.2" fill="#2b1d12"/><circle cx="47" cy="40" r="2.2" fill="#2b1d12"/><path d="M33 47q7 6 14 0" stroke="#7a3b1c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
-let D = null, step = 0, S = [], first = '', email = '';
+const AVATAR = '<svg viewBox="0 0 150 130" aria-hidden="true">' +
+  '<path d="M26 130c3-26 17-36 34-36s31 10 34 36z" fill="#2f7d4f"/>' +
+  '<line x1="34" y1="96" x2="24" y2="116" stroke="#f1c08e" stroke-width="9" stroke-linecap="round"/>' +
+  '<circle cx="60" cy="54" r="20" fill="#f1c08e"/>' +
+  '<ellipse cx="60" cy="40" rx="35" ry="8" fill="#e3b457"/><path d="M42 40c0-17 8-22 18-22s18 5 18 22z" fill="#f0c968"/><rect x="42" y="35" width="36" height="5" fill="#2f7d4f"/>' +
+  '<circle cx="52" cy="56" r="2.4" fill="#2b1d12"/><circle cx="68" cy="56" r="2.4" fill="#2b1d12"/>' +
+  '<ellipse id="mouth" cx="60" cy="65" rx="5.5" ry="3" fill="#7a3b1c"/>' +
+  '<g id="arm"><line x1="86" y1="92" x2="122" y2="92" stroke="#f1c08e" stroke-width="9" stroke-linecap="round"/><circle cx="125" cy="92" r="6.5" fill="#f1c08e"/></g></svg>';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let D = null, step = 0, S = [], first = '', email = '', run = 0;
 try { first = sessionStorage.getItem('kn') || ''; email = sessionStorage.getItem('ke') || ''; } catch (e) {}
 
+/* ---------- maliliit na helper ---------- */
+function mk(t, c, x, tg) { const e = el(t, x, c); if (tg) e.dataset.t = 1; return e; }
+function kids(p) { for (let i = 1; i < arguments.length; i++) p.append(arguments[i]); return p; }
 function copyRow(label, val) {
   const d = el('div', '', 'cp'), t = el('div');
   t.append(el('small', label), el('b', val || '(ibibigay ni Sir Joel)'));
@@ -59,54 +118,124 @@ function steps(list) { const o = el('ol', '', 'how'); list.forEach(x => o.append
 function tip(t) { return el('div', t, 'tip'); }
 function link(text, href, cls) { const a = el('a', text, cls || 'btn green'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
+/* ---------- mga screen ng pekeng phone ---------- */
+const btn = (t, tg) => mk('div', 'pb', t, tg);
+const bar = t => mk('div', 'ab', t);
+const store = m => kids(mk('div'), bar('Google Play'),
+  kids(mk('div', 'row'), mk('div', 'ic', 'K'), kids(mk('div'), mk('b', '', 'KoboCollect'), mk('small', '', 'Libre • Android'))),
+  m === 'load' ? kids(mk('div', 'pr'), mk('i')) : btn(m === 'open' ? 'Open' : 'Install', true));
+const menu = sel => { const d = kids(mk('div'), bar('KoboCollect')); ['Fill Blank Form', 'Edit Saved Form', 'Send Finalized Form', 'Get Blank Form', 'Delete Saved Form'].forEach(n => d.append(mk('div', 'mi', n, n === sel))); return d; };
+const list = (title, o) => { const d = kids(mk('div'), bar(title)); const r = mk('div', 'mi row'); r.style.gap = '8px';
+  r.append(mk('span', 'cb' + (o.on ? ' on' : ''), o.on ? '✓' : '', o.chk), mk('span', '', o.name || (D.form_name || 'Ka-AEW Practice: Farm Visit'))); d.append(r); if (o.btn) d.append(btn(o.btn, true)); return d; };
+const pick = () => kids(mk('div'), bar('Fill Blank Form'), mk('div', 'mi', D.form_name || 'Ka-AEW Practice: Farm Visit', true));
+const field = (l, v) => kids(mk('div', 'fd'), mk('small', '', l), mk('b', '', v));
+const login = ok => { const d = kids(mk('div'), bar('Configure manually'), field('Server URL', D.server || 'https://kc.kobotoolbox.org'), field('Username', D.username || 'username'), field('Password', '••••••••')); if (ok) d.append(btn('OK', true)); return d; };
+const done = t => kids(mk('div'), bar('KoboCollect'), mk('div', 'ok', '✓ ' + t));
+const sc = (say, screen) => ({ say, screen });
+
 function build() {
   const form = D.form_name || 'Ka-AEW Practice: Farm Visit';
   S = [
-    { title: 'Welcome!', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + ', ang AI assistant ninyo. Gagabayan ko kayo kung paano mag-install, mag-set up, at magamit agad ang demo form sa KoboCollect. Mga 10 minuto lang po ito. Simulan na natin?',
+    { title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ako ang magtuturo sa inyo, hakbang-hakbang. Tuturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
       body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('5 hakbang lang: Install, Login, Kunin ang Form, Sagutan, Send.')); return n; } },
-    { title: 'Step 1: I-install ang KoboCollect', say: 'Una po, i-install natin ang app. Libre ito at magaan sa phone.',
+    { title: 'Step 1: I-install ang KoboCollect', say: 'Panoorin ninyo ang daliri ko. Doon po tayo magta-tap.',
+      scenes: [sc('I-tap ang berdeng Install button.', () => store('install')), sc('Hintayin lang na matapos ang pag-install.', () => store('load')), sc('Kapag tapos na, i-tap ang Open.', () => store('open'))],
       body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang Install.', 'Pagkatapos, i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Hindi lumabas? Sa Play Store, i-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
-    { title: 'Step 2: Ilagay ang Login', say: 'Ngayon po, ikonekta natin ang app sa demo account. Pwede n’yong i-Copy ang bawat linya at i-paste sa app.',
+    { title: 'Step 2: Ilagay ang Login', say: 'Ngayon, ikokonekta natin ang app sa demo account.',
+      scenes: [sc('Sa unang screen, i-tap ang Configure manually.', () => { const d = kids(mk('div'), bar('KoboCollect'), mk('div', 'q', 'Add project'), btn('Scan QR code'), btn('Configure manually', true)); return d; }),
+        sc('Ilagay ang Server URL, Username at Password. Pwedeng i-Copy sa ibaba!', () => login(false)), sc('Tapos, i-tap ang OK.', () => login(true))],
       body: () => [steps(['Buksan ang KoboCollect. I-tap ang Add project (o ang Settings), tapos Configure manually.', 'I-paste ang Server URL, Username at Password sa ibaba.', 'Pindutin ang OK o Save. Kapag walang lumabas na Error, successful ka.']),
         copyRow('Server URL', D.server || 'https://kc.kobotoolbox.org'), copyRow('Username', D.username), copyRow('Password', D.password),
         tip('Demo account ito para sa practice lang. Huwag maglagay ng totoong data.')] },
-    { title: 'Step 3: Kunin ang Demo Form', say: 'Ito po ang tinatawag nating "catching the flying form". Kailangan pa ng internet dito.',
+    { title: 'Step 3: Kunin ang Demo Form', say: 'Ito ang "catching the flying form". Kailangan pa ng internet dito.',
+      scenes: [sc('I-tap ang Get Blank Form.', () => menu('Get Blank Form')), sc('Lagyan ng check ang form.', () => list('Get Blank Form', { chk: true })),
+        sc('Tapos i-tap ang Get Selected.', () => list('Get Blank Form', { on: true, btn: 'Get Selected' })), sc('Kapag lumabas ang "Successful", nakuha na ang form!', () => done('Successful'))],
       body: () => [steps(['Sa main menu, i-tap ang Get Blank Form.', 'Lagyan ng check ang form na "' + form + '".', 'I-tap ang Get Selected. Hintaying lumabas ang "Successful".'])] },
-    { title: 'Step 4: Sagutan ang Form', say: 'Ito na po ang totoong gamit sa field. Kahit walang signal, gagana ito.',
+    { title: 'Step 4: Sagutan ang Form', say: 'Ito na ang totoong gamit sa field. Kahit walang signal, gagana ito.',
+      scenes: [sc('I-tap ang Fill Blank Form.', () => menu('Fill Blank Form')), sc('Piliin ang form na kinuha natin.', pick),
+        sc('Sa GPS question, i-tap ang Start GeoPoint at tumayo nang 10 segundo.', () => kids(mk('div'), bar('Farm Visit'), mk('div', 'q', 'GPS ng farm'), btn('Start GeoPoint', true))),
+        sc('Sa dulo, lagyan ng check ang Finalize.', () => list('Save Form', { chk: true, name: 'Finalize' })),
+        sc('Tapos i-tap ang Save Form and Exit.', () => list('Save Form', { on: true, name: 'Finalize', btn: 'Save Form and Exit' }))],
       body: () => [steps(['Sa main menu, i-tap ang Fill Blank Form, tapos piliin ang "' + form + '".', 'Sagutan ang bawat tanong. Swipe pakaliwa para sa susunod.', 'Sa GPS question: i-tap ang Start GeoPoint, tumayo nang 10 segundo, tapos Save Point.', 'Sa litrato: i-tap ang camera icon at kumuha ng picture. Kapag tinanong, i-tap ang Allow.', 'Sa dulo, lagyan ng check ang "Finalize" at i-tap ang Save Form and Exit.'])] },
-    { title: 'Step 5: I-send ang Form', say: 'Last step na po! Ito ang "Bank" phase. Mula phone, lilipad na ang report ninyo.',
+    { title: 'Step 5: I-send ang Form', say: 'Last step na po! Ito ang "Bank" phase. Lilipad na ang report mula sa phone.',
+      scenes: [sc('I-tap ang Send Finalized Form.', () => menu('Send Finalized Form')), sc('Lagyan ng check ang form mo.', () => list('Send Finalized Form', { chk: true })),
+        sc('I-tap ang Send Selected.', () => list('Send Finalized Form', { on: true, btn: 'Send Selected' })), sc('Success! Nasa laptop na ang report mo.', () => done('Success'))],
       body: () => [steps(['Siguraduhing may internet (Wi-Fi o data).', 'Sa main menu, i-tap ang Send Finalized Form.', 'Piliin ang form mo at i-tap ang Send Selected.']), tip('Kapag lumabas ang "Success", tapos ka na. Ganyan din ang gagawin mo sa totoong field work.')] },
-    { title: 'Congratulations!', say: 'Magaling po! Natapos n’yo ang unang digital form ninyo. Kung may tanong kayo, i-click ang 💬 sa kanang baba at sasagutin ko kayo agad.',
+    { title: 'Congratulations!', mode: 'cheer', say: 'Magaling po! 🎉 Natapos n’yo ang unang digital form ninyo. May tanong? I-click ang 💬 sa kanang baba at sasagutin ko kayo.',
       body: () => { const n = [link('TINGNAN ANG BLUEPRINT', 'blueprint.html')]; if (D.webform) n.push(link('Subukan sa Browser (para sa iPhone o walang Android)', D.webform, 'btn')); n.push(link('Gumawa ng sarili mong form (AI Form Maker)', 'formmaker.html', 'btn')); n.forEach(a => { a.style.marginTop = '10px'; }); return n; } }
   ];
 }
 
+/* ---------- animation ng daliri at braso ---------- */
+function sayIt(t) {
+  const b = $('#bub'), c = $('#char'); if (!b) return;
+  b.textContent = t; c.classList.add('talk');
+  setTimeout(() => c.classList.remove('talk'), Math.min(2600, t.length * 55));
+}
+function pointAt(t) {
+  const ph = $('#phone').getBoundingClientRect(), tr = t.getBoundingClientRect();
+  const x = tr.left + tr.width * .5 - ph.left, y = tr.top + tr.height * .55 - ph.top;
+  const f = $('#fin'), r = $('#rip');
+  f.style.left = x + 'px'; f.style.top = y + 'px'; r.style.left = x + 'px'; r.style.top = (y + 6) + 'px';
+  const sv = $('#char svg').getBoundingClientRect(), sx = sv.left + sv.width * 86 / 150, sy = sv.top + sv.height * 92 / 130;
+  let a = Math.atan2(tr.top + tr.height * .5 - sy, tr.left + tr.width * .5 - sx) * 180 / Math.PI;
+  $('#arm').style.transform = 'rotate(' + Math.max(-80, Math.min(80, a)) + 'deg)';
+}
+async function play() {
+  const id = ++run, s = S[step]; if (!s.scenes) return;
+  const scr = $('#scr'), fin = $('#fin'), rip = $('#rip');
+  for (;;) {
+    for (const c of s.scenes) {
+      if (id !== run) return;
+      scr.textContent = ''; scr.append(c.screen()); scr.className = 'scr'; void scr.offsetWidth; scr.className = 'scr in';
+      sayIt(c.say); await sleep(1300); if (id !== run) return;
+      const t = scr.querySelector('[data-t]');
+      if (t) {
+        pointAt(t); await sleep(1500); if (id !== run) return;
+        rip.className = ''; void rip.offsetWidth; rip.className = 'go'; t.classList.add('hit'); await sleep(900);
+      } else await sleep(2200);
+    }
+    if (id !== run) return;
+    fin.style.left = '80%'; fin.style.top = '105%'; await sleep(1400);
+  }
+}
+
+/* ---------- pagguhit ng page ---------- */
 function render() {
+  run++;
   const s = S[step], app = $('#app'); app.textContent = '';
-  const bar = el('div', '', 'bar'); S.forEach((x, i) => bar.append(el('i', '', i <= step ? 'on' : '')));
-  const g = el('div', '', 'guide'), av = el('div', '', 'avatar'); av.innerHTML = AVATAR;
-  const say = el('div', '', 'say'); say.append(el('small', NAME + ' • AI Assistant'), el('p', s.say));
-  g.append(av, say);
-  app.append(bar, g, el('h2', s.title, 'st'));
+  const bar_ = el('div', '', 'bar'); S.forEach((x, i) => bar_.append(el('i', '', i <= step ? 'on' : '')));
+  app.append(bar_, el('div', 'Hakbang ' + (step + 1) + ' sa ' + S.length, 'cnt'));
+  const st = el('div', '', 'stage' + (s.scenes ? '' : ' solo')), ch = el('div', '', 'char ' + (s.mode || '')); ch.id = 'char'; ch.innerHTML = AVATAR; st.append(ch);
+  if (s.scenes) {
+    const ph = el('div', '', 'phone'); ph.id = 'phone';
+    const sr = el('div', '', 'scr'); sr.id = 'scr';
+    const fg = el('div', '👆'); fg.id = 'fin'; const rp = el('div'); rp.id = 'rip';
+    ph.append(sr, rp, fg); st.append(ph);
+  } else if (!s.mode) $('#arm');
+  const say = el('div', '', 'say'), p = el('p', s.say); p.id = 'bub'; say.append(el('small', NAME + ' • AI Assistant'), p);
+  app.append(st, say, el('h2', s.title, 'st'));
   s.body().forEach(n => app.append(n));
   const nav = el('div', '', 'nav');
   if (step > 0) { const b = el('button', '← Balik', 'bk'); b.onclick = () => { step--; render(); window.scrollTo(0, 0); }; nav.append(b); }
+  if (s.scenes) { const b = el('button', '↻ Ulitin', 'rp'); b.onclick = () => { play(); }; nav.append(b); }
   if (step < S.length - 1) { const b = el('button', step === 0 ? 'SIMULAN NA!' : 'NEXT →', 'nx'); b.onclick = () => { step++; track('setup', 'Step ' + step); render(); window.scrollTo(0, 0); }; nav.append(b); }
   app.append(nav);
+  if (!s.scenes) { $('#arm').style.transform = s.mode ? '' : 'rotate(25deg)'; sayIt(s.say); } else play();
   if (!$('#cc')) initChat();
 }
 
 function askEmail(msg) {
+  run++;
   const app = $('#app'); app.textContent = '';
-  const g = el('div', '', 'guide'), av = el('div', '', 'avatar'); av.innerHTML = AVATAR;
+  const st = el('div', '', 'stage solo'), ch = el('div', '', 'char wave'); ch.innerHTML = AVATAR; st.append(ch);
   const say = el('div', '', 'say'); say.append(el('small', NAME + ' • AI Assistant'), el('p', msg || 'Welcome po! Ilagay ang email na ginamit n’yo sa pag-sign up para masimulan natin.'));
-  g.append(av, say);
   const f = document.createElement('form');
   const i = document.createElement('input'); i.type = 'email'; i.required = true; i.placeholder = 'Email Address'; i.maxLength = 120;
   const b = el('button', 'SIMULAN', 'btn');
   f.append(i, b);
   f.onsubmit = e => { e.preventDefault(); email = i.value.trim().toLowerCase(); try { sessionStorage.setItem('ke', email); } catch (x) {} load(); };
-  app.append(g, f);
+  app.append(st, say, f);
 }
 
 function load() {
