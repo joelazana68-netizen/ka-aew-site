@@ -298,6 +298,30 @@
   .live-qs ul{margin:6px 0 0;padding-left:18px}
   .live .sm{display:block;margin-top:10px;font-size:13px;text-align:center}
 </style>
+<style>
+.wa{margin-top:16px;border:2px solid #0b57d0;border-radius:14px;background:#f6f9ff;padding:14px}
+.wa h4{margin:0 0 4px;color:#0b3a8a;font-size:16px}
+.wa-tag{display:inline-block;background:#fff3cd;color:#7a5200;font:800 11px Inter,sans-serif;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.wa-cards{display:flex;gap:8px;margin:8px 0}
+.wa-cards div{flex:1;background:#fff;border:1px solid #d6e2fb;border-radius:10px;padding:8px 10px}
+.wa-cards b{display:block;font-size:22px;color:#0b57d0;line-height:1.1}
+.wa-cards small{color:#667585;font-size:12px}
+.wa-tb{overflow-x:auto;border:1px solid #d6e2fb;border-radius:10px;background:#fff}
+.wa-tb table{border-collapse:collapse;width:100%;font-size:12.5px}
+.wa-tb th{background:#e8f0fe;color:#0b3a8a;text-align:left;padding:7px 9px;white-space:nowrap}
+.wa-tb td{padding:7px 9px;border-top:1px solid #eef2f7;white-space:nowrap}
+.wa-bars{margin:10px 0;background:#fff;border:1px solid #d6e2fb;border-radius:10px;padding:10px}
+.wa-bars b{font-size:13px;color:#25506f}
+.wa-bar{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px}
+.wa-bar span{flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wa-bar i{display:block;height:12px;border-radius:6px;background:#0b57d0}
+.wa-cmp{margin:12px 0 4px;font-size:14px}
+.wa-cmp ul{margin:6px 0 0;padding-left:4px;list-style:none}
+.wa-cmp li{margin-bottom:5px}
+.wa-lad{background:#eef7f0;border:1px solid #cfe5d5;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.wa-lad ul{margin:6px 0 8px;padding-left:4px;list-style:none}
+.wa-lad p{margin:0}
+</style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
 <script src="config.js"></script><script src="app.js"></script>
@@ -539,7 +563,8 @@ function build() {
         const n = [];
         const why = mk('div', 'edge');
         why.append(mk('b', '', 'Bakit mas mabilis ito: '), document.createTextNode('Sa YouTube, tuturuan kang gumawa ng form mula sa wala at mahirap itong sundan. Dito, ilalagay mo lang ang idea mo, ang AI ang gagawa ng form, i-a-upload mo lang, at may web app pang kasama kung kailangan.'));
-        n.push(why);
+        const lad = mk('div', 'wa-lad'); lad.append(mk('b', '', 'Natutunan mo na ngayon:'), bullets(['✅ Mag-install at mag-set up ng KoboCollect', '✅ Gumawa ng form gamit ang AI', '✅ Mag-send ng data at mag-download ng report']), mk('p', '', 'Ang hindi mo pa kayang gawin mag-isa ay ang web app na konektado sa KoboCollect, kung saan kusang lumalabas ang data sa report page. Dito ako makakatulong.'));
+        n.push(lad); n.push(why);
         // Option 1: libre
         const o1 = mk('div', 'opt'); o1.append(mk('h3', '', 'Option 1: Gawin Mo Mismo (Libre)'), mk('p', '', 'Para sa gustong matuto at may oras.'),
           bullets(['Libreng video tutorials', 'Libreng e-book, step-by-step', 'AI Form Maker para sa unang draft ng form mo']));
@@ -743,6 +768,46 @@ function prepBox() {
 }
 
 /* ---------- Live demo: AI gumagawa ng form at nilalagay sa demo account ---------- */
+function waPreview(r) {   // sample web-app dashboard na galing sa sariling tanong ng user (halimbawa lang, hindi totoong data)
+  const P = (r.preview || []).filter(x => x.type !== 'note'), cols = P.slice(0, 4), box = mk('div', 'wa');
+  const NM = ['Juan D.', 'Maria S.', 'Pedro R.', 'Ana L.', 'Rico M.'], PL = ['San Isidro', 'Poblacion', 'Bagong Silang', 'Mabini', 'Del Pilar'];
+  const val = (q, i) => {
+    const t = q.type, l = q.label.toLowerCase(), c = q.choices || [];
+    if ((t === 'select_one' || t === 'select_multiple') && c.length) return c[(i * 2 + 1) % c.length];
+    if (t === 'integer') return String((i * 7 + 3) % 9 + 1);
+    if (t === 'decimal') return String(((i * 7 + 3) % 9 + 1) / 2);
+    if (t === 'date') return 'Dec ' + (i + 1);
+    if (t === 'geopoint') return '📍 GPS';
+    if (t === 'image') return '📷';
+    if (/pangalan|name|may-ari|farmer|magsasaka/.test(l)) return NM[i % 5];
+    if (/barangay|lugar|sitio|purok/.test(l)) return PL[i % 5];
+    return 'Sample ' + (i + 1);
+  };
+  box.append(mk('span', 'wa-tag', 'HALIMBAWA LANG • HINDI TOTOONG DATA'), mk('h4', '', 'Ganito ang web app para sa form mo'),
+    mk('p', '', 'Kusang lumalabas dito ang ipinapadala sa KoboCollect, gamit ang mga tanong ng form na ginawa mo.'));
+  const cd = mk('div', 'wa-cards'), c1 = mk('div'), c2 = mk('div');
+  c1.append(mk('b', '', '24'), mk('small', '', 'Kabuuang sagot')); c2.append(mk('b', '', '5'), mk('small', '', 'Bagong sagot ngayon')); cd.append(c1, c2); box.append(cd);
+  const tb = mk('div', 'wa-tb'), t = document.createElement('table'), hr = document.createElement('tr');
+  cols.forEach(q => hr.append(mk('th', '', q.label.length > 16 ? q.label.slice(0, 15) + '…' : q.label))); t.append(hr);
+  for (let i = 0; i < 5; i++) { const tr = document.createElement('tr'); cols.forEach(q => tr.append(mk('td', '', val(q, i)))); t.append(tr); }
+  tb.append(t); box.append(tb);
+  const sq = P.find(q => q.type === 'select_one' && (q.choices || []).length >= 2);
+  if (sq) {
+    const bw = mk('div', 'wa-bars'), cnt = [9, 6, 5, 3, 1, 1]; bw.append(mk('b', '', sq.label));
+    sq.choices.forEach((c, i) => { const row = mk('div', 'wa-bar'), bar = mk('i'); bar.style.width = Math.round(cnt[i] / 9 * 56) + '%'; row.append(mk('span', '', c), bar, mk('small', '', String(cnt[i]))); bw.append(row); });
+    box.append(bw);
+  }
+  const cmp = mk('div', 'wa-cmp');
+  cmp.append(mk('b', '', 'Alin ang kaya mo na, at alin ang dagdag ng web app:'),
+    bullets(['✅ Gumawa ng form gamit ang AI (natutunan mo na)', '✅ Mag-collect sa KoboCollect, kahit offline', '✅ Mag-download ng Excel report', '⭐ Web app: kusang lumalabas ang data sa report page, hindi mo na kailangang mag-download at mag-ayos pa']));
+  box.append(cmp);
+  const msg = 'Hi Sir Joel, ginawa ko po sa Ka-AEW demo ang form na "' + r.title + '". Gusto ko pong makita kung paano ito maikokonekta sa web app. Magkano po ang quote?';
+  const cta = trk(link('GUSTO KONG MAKITA ANG WEB APP PARA SA FORM KO', K.MESSENGER), 'Offer: WebApp from live form'); cta.style.marginTop = '10px';
+  box.append(copyRow('I-copy at i-paste sa Messenger', msg), cta);
+  track('setup', 'WebApp preview');
+  return box;
+}
+
 function liveDemo() {
   const box = el('div', '', 'live');
   box.append(el('h4', '⚡ Subukan ang AI Form Maker (live demo)'),
@@ -773,6 +838,7 @@ function liveDemo() {
     qs.append(bullets(r.preview.slice(0, 8).map(x => x.label + (x.required ? ' *' : ''))));
     if (r.preview.length > 8) qs.append(el('small', '...at ' + (r.preview.length - 8) + ' pa'));
     out.append(qs);
+    out.append(waPreview(r));
     const view = el('button', 'TINGNAN ANG SAGOT SA LAPTOP (HAKBANG 8) →', 'live-go'); view.type = 'button'; view.style.marginTop = '10px';
     view.onclick = () => { const i = S.findIndex(x => x.key === 'hakbang8'); if (i >= 0) { step = i; render(); window.scrollTo(0, 0); } };
     out.append(view);
