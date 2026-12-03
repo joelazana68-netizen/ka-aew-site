@@ -137,6 +137,7 @@
   .tip{background:#fff8e1;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
   @media(max-width:400px){.char{flex-basis:104px;width:104px}.phone{flex-basis:176px;width:176px;height:376px}}
   @media(prefers-reduced-motion:reduce){.char svg,.char.wave #arm,.char.cheer svg,#eyes,.char.enter,.char.walking #legL,.char.walking #legR,.char.walking #arm,.char.walking #armL,.char.cheer #arm,.char.cheer #armL{animation:none!important}}
+.backbtn{display:block;width:100%;margin-top:12px;padding:13px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue);font:700 15px Inter,sans-serif;cursor:pointer}.backbtn:hover{background:#f1f7fc}.backbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
@@ -409,7 +410,15 @@ function askEmail(msg) {
   const b = el('button', 'SIMULAN', 'btn');
   f.append(i, b);
   f.onsubmit = e => { e.preventDefault(); email = i.value.trim().toLowerCase(); try { localStorage.setItem('ke', email); } catch (x) {} load(); };
-  app.append(st, say, f);
+  // Button pabalik sa sign up page (index.html). Dala ang na-type na email para hindi na i-type ulit.
+  const back = el('button', '← Bumalik sa Sign Up', 'backbtn'); back.type = 'button';
+  back.onclick = () => {
+    run++; stopSpeak(); track('setup', 'Back to Signup');
+    try { const v = i.value.trim().toLowerCase(); if (v) sessionStorage.setItem('pe', v); } catch (x) {}
+    try { ['kn', 'ke', 'ks'].forEach(k => localStorage.removeItem(k)); } catch (x) {}
+    location.href = 'index.html?new=1';
+  };
+  app.append(st, say, f, back);
 }
 
 function backToSignup() {
