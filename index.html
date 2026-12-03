@@ -45,7 +45,7 @@
   }
   .signup .vbox::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,55,.05) 40%,rgba(0,30,55,.55) 100%)}
   .signup .vbox.on::after{display:none}
-  .signup .vbox.short{aspect-ratio:9/16;max-width:420px;margin:0 auto}
+  .signup .vbox.short{aspect-ratio:9/16;width:min(100%,calc(82vh*9/16));width:min(100%,calc(82dvh*9/16));max-width:460px;margin:0 auto}
   .signup .play{
     position:absolute;z-index:1;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;
     background:var(--red);box-shadow:0 0 0 8px rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.35);
@@ -106,7 +106,12 @@
     .signup .top{flex-direction:column;text-align:center;padding:26px 20px 22px;gap:18px}
     .signup h1{text-align:center;font-size:22px}
     .signup .body{padding:20px 20px 26px}
-    .signup .vwrap{padding:18px 12px 0}
+    .signup .vwrap{padding:12px 6px 0}
+    .signup .cover{display:none}
+    .signup .top{padding:16px 16px 14px}
+    .signup h1{font-size:19px}
+    .signup .vbox{border-radius:10px}
+    .signup .vcap{font-size:13px}
   }
   @media(prefers-reduced-motion:reduce){.signup *{transition:none!important;animation-duration:2s!important}}
 </style>
@@ -178,7 +183,9 @@ waitContent().then(c => {
   if (c.index_video_caption) $('#vcap').textContent = c.index_video_caption;
   $('#vwrap').style.display = 'block';
   const box = $('#vbox');
-  if (/\/shorts\//.test(String(src))) box.classList.add('short');          // vertical video
+  // Hugis ng video: PORTRAIT, LANDSCAPE o AUTO (AUTO = portrait kung /shorts/ ang link)
+  const shape = String(c.index_video_shape || K.INTRO_SHAPE || 'AUTO').trim().toUpperCase();
+  if (shape === 'PORTRAIT' || (shape !== 'LANDSCAPE' && /\/shorts\//.test(String(src)))) box.classList.add('short');
   const thumb = 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg';
   const im = new Image();
   im.onload = () => { if (im.naturalWidth > 120) box.style.backgroundImage = 'url(' + thumb + ')'; };   // ignore YouTube's gray placeholder
