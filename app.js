@@ -14,6 +14,12 @@ async function api(action, data) {
     return await r.json();
   } catch (e) { return { ok: false, error: 'network' }; }
 }
+// Kinukuha ang content (video, caption) mula sa Google Sheet. Isang beses lang tatawag kada page.
+let _content = null;
+function getContent() {
+  if (!_content) _content = api('content').then(r => (r && r.ok && r.content) ? r.content : {});
+  return _content;
+}
 function track(page, act) { api('log', { page, act, cid: cid() }); }
 function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|shorts\/|v=|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
 function ytFrame(u, cls) {

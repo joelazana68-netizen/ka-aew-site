@@ -4,6 +4,6 @@ window.KAAEW = {
   MESSENGER: 'https://www.messenger.com/t/KaAEWPH',
   SALES_VIDEO: 'https://youtu.be/r5AYugJ6hoQ',
   THANKS_VIDEO: 'https://youtu.be/O-jgfn3A_34',
-  // Video sa unang page (signup). Idikit dito ang YouTube link. Kung walang laman, gagamitin ang SALES_VIDEO.
-  INTRO_VIDEO: ''
+  // Backup lang ito. Ang una page ay sa Google Sheet (tab "index video link") kukuha ng video.
+  INTRO_VIDEO: 'https://youtu.be/O-jgfn3A_34'
 };
