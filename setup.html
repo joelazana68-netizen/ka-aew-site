@@ -79,7 +79,19 @@
   .wq{background:#3b9ccf;color:#fff}.wb{border:1px solid #dde3e8;color:#3b9ccf}
   .wf{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;color:#667585}
   .wf b{color:#1a202c;font-weight:600}.wf u{color:#3b9ccf;text-decoration:none;font-weight:700}
-  .gpi.hit,.op.hit,.wb.hit{box-shadow:0 0 0 3px #ffd34d;filter:brightness(1.12)}
+  .tabs{display:flex;gap:8px;margin:0 0 12px}
+  .tabs button{flex:1;padding:11px 6px;border:2px solid #cfd9e2;border-radius:10px;background:#fff;color:#25506f;font:700 14px Inter,sans-serif;cursor:pointer}
+  .tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .qrbox{text-align:center;background:#f2f5f8;border-radius:12px;padding:12px;margin:10px 0}
+  .qrbox img{display:block;width:100%;max-width:280px;height:auto;margin:10px auto;border-radius:8px;background:#fff}
+  .qrbox .btn{font-size:14px;padding:12px;margin-top:6px}
+  .scn{position:relative;height:100%;background:linear-gradient(#2a2f35,#101316)}
+  .scf{position:absolute;left:30px;right:30px;top:120px;aspect-ratio:1;border:3px solid #3aa6ff;border-radius:10px;padding:10px;background:#fff;overflow:hidden}
+  .scf svg{width:100%;height:100%;display:block}
+  .scf::after{content:"";position:absolute;left:0;right:0;height:3px;background:#3aa6ff;box-shadow:0 0 8px #3aa6ff;animation:scl 1.6s ease-in-out infinite alternate}
+  @keyframes scl{from{top:4%}to{top:92%}}
+  .sct{position:absolute;bottom:44px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:13px}
+  .gpi.hit,.op.hit,.wb.hit,.wq.hit{box-shadow:0 0 0 3px #ffd34d;filter:brightness(1.12)}
 
   #fin{position:absolute;z-index:5;left:80%;top:105%;font-size:34px;line-height:1;transform:translate(-50%,-8%);transition:left 1s cubic-bezier(.4,.1,.2,1),top 1s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));pointer-events:none}
   #rip{position:absolute;z-index:4;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #ffb400;opacity:0;pointer-events:none}
@@ -155,7 +167,7 @@ const gp = (...rows) => kids(mk('div', 'gp'), mk('div', 'gph', 'Google Play'), m
 const gpInstall = () => gp(kids(mk('div', 'gpr'), logo(), mk('span', '', '4.2 ★'), mk('span', '', '5M+')), mk('div', 'gpi', 'Install', true));
 const gpWait = txt => gp(kids(mk('div', 'gpr'), kids(mk('div', 'ring'), logo()), kids(mk('div'), mk('b', '', txt), mk('small', '', '✓ Verified by Play Protect'))), kids(mk('div', 'gpb2'), mk('span', 'gpo', 'Open'), mk('span', 'gpc', 'Cancel')));
 const installed = () => kids(mk('div', 'ins'), kids(mk('div', 'row'), logo(), kids(mk('div'), mk('b', '', 'KoboCollect'), mk('small', '', 'From "Google Play Store"'))), mk('div', 'insd', 'Installation completed'), kids(mk('div', 'insb'), mk('span', 'mo', 'More apps'), mk('span', 'op', 'Open', true)));
-const welcome = () => kids(mk('div', 'wl'), logo('lg big'), mk('div', 'wh', 'Collect data anywhere'), mk('div', 'wq', 'Configure with QR code'), mk('div', 'wb', '✎ Manually enter project details', true),
+const welcome = which => kids(mk('div', 'wl'), logo('lg big'), mk('div', 'wh', 'Collect data anywhere'), mk('div', 'wq', 'Configure with QR code', which === 'qr'), mk('div', 'wb', '✎ Manually enter project details', which !== 'qr'),
   kids(mk('div', 'wf'), mk('div', '', 'KoboCollect v2026.3.5.kobo'), kids(mk('div'), mk('b', '', 'Don’t have a project yet? '), mk('u', '', 'Try a demo'))));
 const menu = sel => { const d = kids(mk('div'), bar('KoboCollect')); ['Fill Blank Form', 'Edit Saved Form', 'Send Finalized Form', 'Get Blank Form', 'Delete Saved Form'].forEach(n => d.append(mk('div', 'mi', n, n === sel))); return d; };
 const list = (title, o) => { const d = kids(mk('div'), bar(title)); const r = mk('div', 'mi row'); r.style.gap = '8px';
@@ -164,10 +176,27 @@ const pick = () => kids(mk('div'), bar('Fill Blank Form'), mk('div', 'mi', D.for
 const field = (l, v) => kids(mk('div', 'fd'), mk('small', '', l), mk('b', '', v));
 const login = ok => { const d = kids(mk('div'), bar('Project details'), field('Server URL', D.server || 'https://kc.kobotoolbox.org'), field('Username', D.username || 'username'), field('Password', '••••••••')); if (ok) d.append(btn('OK', true)); return d; };
 const done = t => kids(mk('div'), bar('KoboCollect'), mk('div', 'ok', '✓ ' + t));
+const QRSVG = '<svg viewBox="0 0 29 29" shape-rendering="crispEdges"><g fill="#111">' +
+  [[0,0],[22,0],[0,22]].map(p => '<rect x="'+p[0]+'" y="'+p[1]+'" width="7" height="7"/><rect x="'+(p[0]+1)+'" y="'+(p[1]+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(p[0]+2)+'" y="'+(p[1]+2)+'" width="3" height="3"/>').join('') +
+  '<rect x="9" y="1" width="2" height="2"/><rect x="13" y="3" width="3" height="2"/><rect x="17" y="1" width="2" height="4"/><rect x="9" y="9" width="4" height="2"/><rect x="15" y="9" width="2" height="5"/><rect x="19" y="11" width="4" height="2"/><rect x="24" y="9" width="3" height="3"/><rect x="9" y="14" width="3" height="3"/><rect x="13" y="16" width="5" height="2"/><rect x="20" y="15" width="2" height="4"/><rect x="9" y="20" width="2" height="5"/><rect x="13" y="21" width="4" height="2"/><rect x="19" y="21" width="3" height="3"/><rect x="24" y="19" width="3" height="3"/><rect x="24" y="24" width="3" height="3"/><rect x="14" y="25" width="3" height="3"/></g></svg>';
+const scan = () => { const f = mk('div', 'scf'); f.innerHTML = QRSVG; return kids(mk('div', 'scn'), f, mk('div', 'sct', 'Scan QR code')); };
 const sc = (say, screen) => ({ say, screen });
+let qrMode = false;
+function qrItem(q) {
+  const d = el('div', '', 'qrbox'); d.append(el('b', q.name));
+  const im = document.createElement('img'); im.alt = 'QR code: ' + q.name; im.src = q.url;
+  im.onerror = () => { im.replaceWith(el('p', 'Hindi lumabas ang larawan. I-message si Sir Joel para maayos.')); };
+  d.append(im, link('Buksan ang larawan (para i-save)', q.link, 'btn'));
+  return d;
+}
 
 function build() {
   const form = D.form_name || 'Ka-AEW Practice: Farm Visit';
+  qrMode = false;
+  const TYPED = [sc('Sa unang screen, i-tap ang “Manually enter project details”. Huwag ang “Try a demo”.', () => welcome()),
+    sc('Ilagay ang Server URL, Username at Password. Pwedeng i-Copy sa ibaba!', () => login(false)), sc('Tapos, i-tap ang OK.', () => login(true))];
+  const QRS = [sc('Sa unang screen, i-tap ang “Configure with QR code”.', () => welcome('qr')),
+    sc('Ituro ang camera sa QR code na nasa ibang device. Kusa itong babasahin.', scan), sc('Lalabas ang project. Tapos na ang login, walang i-type!', () => done('Project added'))];
   S = [
     { title: 'Welcome!', mode: 'wave', say: 'Welcome po, ' + (first || 'Ka-AEW') + '! Ako si ' + NAME + '. Ituturo ko kung saan mag-tap. Mga 10 minuto lang ito!',
       body: () => { const n = []; const v = D.video ? videoBox(D.video) : null; if (v) { n.push(el('p', 'Panoorin muna ang maikling video:')); n.push(v); } n.push(tip('5 hakbang lang: Install, Login, Kunin ang Form, Sagutan, Send.')); return n; } },
@@ -175,11 +204,24 @@ function build() {
       scenes: [sc('Sa Play Store, i-tap ang asul na Install button.', gpInstall), sc('Lalabas ang “Pending…”. Hintayin lang.', () => gpWait('Pending…')), sc('Nagda-download na (mga 16 MB). Hintayin hanggang matapos.', () => gpWait('38% of 16.30 MB')), sc('Lalabas ang “Installation completed”. I-tap ang Open.', installed)],
       body: () => [steps(['Pindutin ang berdeng button sa ibaba. Magbubukas ang Google Play Store.', 'I-tap ang asul na Install. Hintayin ang Pending at download (mga 16 MB).', 'Kapag lumabas ang "Installation completed", i-tap ang Open.']), link('I-OPEN SA PLAY STORE', PLAYSTORE), tip('Iba-iba ang itsura ng "Installation completed" depende sa brand ng phone. Kung wala, i-tap lang ang Open sa Play Store. Hindi lumabas? I-search ang "KoboCollect". Android lang ang app. Kung iPhone ka, may "Subukan sa Browser" sa huling step.')] },
     { title: 'Step 2: Ilagay ang Login', say: 'Ngayon, ikokonekta natin ang app sa demo account.',
-      scenes: [sc('Sa unang screen, i-tap ang “Manually enter project details”. Huwag ang “Try a demo”.', welcome),
-        sc('Ilagay ang Server URL, Username at Password. Pwedeng i-Copy sa ibaba!', () => login(false)), sc('Tapos, i-tap ang OK.', () => login(true))],
-      body: () => [steps(['Buksan ang KoboCollect. I-tap ang "Manually enter project details" (huwag ang "Try a demo").', 'I-paste ang Server URL, Username at Password sa ibaba.', 'Pindutin ang OK o Save. Kapag walang lumabas na Error, successful ka.']),
-        copyRow('Server URL', D.server || 'https://kc.kobotoolbox.org'), copyRow('Username', D.username), copyRow('Password', D.password),
-        tip('Demo account ito para sa practice lang. Huwag maglagay ng totoong data.')] },
+      get scenes() { return qrMode ? QRS : TYPED; },
+      body: () => {
+        const typed = el('div'), qrp = el('div');
+        kids(typed, steps(['Buksan ang KoboCollect. I-tap ang \"Manually enter project details\" (huwag ang \"Try a demo\").', 'I-paste ang Server URL, Username at Password sa ibaba.', 'Pindutin ang OK o Save. Kapag walang lumabas na Error, successful ka.']),
+          copyRow('Server URL', D.server || 'https://kc.kobotoolbox.org'), copyRow('Username', D.username), copyRow('Password', D.password),
+          tip('Demo account ito para sa practice lang. Huwag maglagay ng totoong data.'));
+        const qr = D.qr || [];
+        if (!qr.length) return [typed];
+        kids(qrp, steps(['Buksan ang larawan ng QR code sa ibang device (laptop o ibang phone), para ito ang makita ng camera.', 'Sa KoboCollect, i-tap ang \"Configure with QR code\" at ituro ang camera sa QR.', 'Kapag lumabas ang project, tapos na ang login. Walang kailangang i-type.']));
+        qr.forEach(q => qrp.append(qrItem(q)));
+        qrp.append(tip('Isang phone lang ang gamit? I-save ang larawan sa gallery. Kung may Import o gallery button ang scanner ng app mo, doon piliin ang larawan. Kung wala, gamitin ang \"I-type / Copy\".'), tip('Demo account ito para sa practice lang. Huwag maglagay ng totoong data.'));
+        const tabs = el('div', '', 'tabs'), b1 = el('button', 'I-type / Copy'), b2 = el('button', 'Gamit ang QR code');
+        b1.type = b2.type = 'button';
+        const set = (on, go) => { qrMode = on; b1.className = on ? '' : 'on'; b2.className = on ? 'on' : ''; typed.style.display = on ? 'none' : ''; qrp.style.display = on ? '' : 'none'; if (go) { track('setup', on ? 'QR tab' : 'Type tab'); play(); } };
+        b1.onclick = () => set(false, true); b2.onclick = () => set(true, true);
+        tabs.append(b1, b2); set(qrMode, false);
+        return [tabs, typed, qrp];
+      } },
     { title: 'Step 3: Kunin ang Demo Form', say: 'Ito ang "catching the flying form". Kailangan pa ng internet dito.',
       scenes: [sc('I-tap ang Get Blank Form.', () => menu('Get Blank Form')), sc('Lagyan ng check ang form.', () => list('Get Blank Form', { chk: true })),
         sc('Tapos i-tap ang Get Selected.', () => list('Get Blank Form', { on: true, btn: 'Get Selected' })), sc('Kapag lumabas ang "Successful", nakuha na ang form!', () => done('Successful'))],
