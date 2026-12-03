@@ -214,7 +214,10 @@ $('#f').onsubmit = async e => {
   m.textContent = ''; m.className = '';
   b.disabled = true; b.classList.add('busy'); t.textContent = 'Sending...';
   const r = await api('lead', { firstname: f.firstname.value, email: f.email.value, website: f.website.value });
-  if (r.ok && !r.existing) { location.href = 'thanks.html'; return; }
+  if (r.ok && !r.existing) {
+    try { sessionStorage.setItem('kn', f.firstname.value.trim()); sessionStorage.setItem('ke', f.email.value.trim().toLowerCase()); } catch (x) {}
+    location.href = r.demo ? 'setup.html' : 'thanks.html'; return;
+  }
   if (r.ok && r.existing) {
     m.className = 'info'; m.style.color = 'var(--blue)';
     m.textContent = 'Naka-register na ang email na ito. Check mo ang inbox (pati Spam/Promotions) para sa free e-book. Kung wala, gumamit ng ibang email o i-message si Sir Joel.';
