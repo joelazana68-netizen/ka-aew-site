@@ -138,6 +138,49 @@
   @media(max-width:400px){.char{flex-basis:104px;width:104px}.phone{flex-basis:176px;width:176px;height:376px}}
   @media(prefers-reduced-motion:reduce){.char svg,.char.wave #arm,.char.cheer svg,#eyes,.char.enter,.char.walking #legL,.char.walking #legR,.char.walking #arm,.char.walking #armL,.char.cheer #arm,.char.cheer #armL{animation:none!important}}
 .backbtn{display:block;width:100%;margin-top:12px;padding:13px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue);font:700 15px Inter,sans-serif;cursor:pointer}.backbtn:hover{background:#f1f7fc}.backbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  /* ===== v3: mas 3D at mas maganda ===== */
+  body{background:radial-gradient(circle at 15% 0,#eaf5ff 0,transparent 45%),linear-gradient(180deg,#cfe6f7 0%,#eef5e9 55%,#f6ecd0 100%);background-attachment:fixed}
+  .panel{border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 #fff inset,0 24px 60px rgba(0,58,100,.18),0 4px 12px rgba(0,0,0,.05)}
+  .bar{gap:6px;padding:4px;background:#eef2f5;border-radius:10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+  .bar i{height:10px;border-radius:6px;background:#d5dde5}
+  .bar i.on{background:linear-gradient(180deg,#4cb176,#2f7d4f);box-shadow:0 1px 4px rgba(47,125,79,.45)}
+    .bar i.cur{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 4px rgba(76,177,118,.25)}}
+  .cnt{display:inline-block;margin:10px 0 8px;padding:3px 10px;border-radius:999px;background:#e8f4ec;color:var(--gd)}
+  .stage{position:relative;overflow:hidden;min-height:230px;border-radius:18px;
+    background:
+      radial-gradient(circle at 86% 16%,#fff7cf 0 16px,rgba(255,236,150,.55) 17px,transparent 44px),
+      radial-gradient(130% 55% at 15% 112%,#9ed39b 0 45%,transparent 46%),
+      radial-gradient(120% 50% at 95% 115%,#7fbf82 0 44%,transparent 45%),
+      linear-gradient(180deg,#cfe8fb 0%,#e9f5ee 62%,#dcefd9 100%);
+    box-shadow:inset 0 -10px 24px rgba(40,100,60,.12),inset 0 2px 0 rgba(255,255,255,.8)}
+  .stage::before{content:"";position:absolute;left:12%;top:16%;width:54px;height:16px;border-radius:20px;background:#fff;opacity:.85;box-shadow:22px -8px 0 2px #fff,40px 2px 0 -2px #fff;animation:cloud 14s ease-in-out infinite alternate}
+  @keyframes cloud{to{transform:translateX(40px)}}
+  .stage>*{position:relative}
+  .phone{background:linear-gradient(145deg,#4a5866 0%,#1c252e 40%,#0e1318 100%);box-shadow:0 1px 1px rgba(255,255,255,.35) inset,0 -2px 3px rgba(0,0,0,.5) inset,0 18px 30px rgba(0,30,20,.35),0 4px 8px rgba(0,0,0,.2)}
+  .phone::after{content:"";position:absolute;left:7px;right:7px;top:10px;bottom:10px;border-radius:16px;pointer-events:none;z-index:3;background:linear-gradient(125deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.04) 30%,transparent 31%)}
+  .scr{box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+  .say{background:linear-gradient(180deg,#ffffff,#f3faf5);border:1px solid #d3eadb;box-shadow:0 8px 20px rgba(47,125,79,.12)}
+  .say::before{border-bottom-color:#d3eadb}
+  .say::after{content:"";position:absolute;top:-7px;left:62px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
+  .askk{box-shadow:0 2px 0 #cfe5d5;transition:transform .08s}
+  .askk:active{transform:translateY(2px);box-shadow:none}
+  h2.st{display:flex;align-items:center;gap:8px;color:#0b3a5e}
+  h2.st::before{content:"";flex:0 0 6px;height:22px;border-radius:3px;background:linear-gradient(180deg,#4cb176,#2f7d4f)}
+  ol.how{counter-reset:h;list-style:none;padding-left:0}
+  ol.how li{counter-increment:h;position:relative;padding:10px 12px 10px 46px;background:#fff;border:1px solid #e6ecf1;border-radius:12px;box-shadow:0 2px 6px rgba(0,40,70,.05)}
+  ol.how li::before{content:counter(h);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#4cb176,#2f7d4f);color:#fff;font-weight:800;font-size:13px;line-height:24px;text-align:center;box-shadow:0 2px 0 #1a5232}
+  .cp{background:#fff;border:1px solid #e6ecf1;box-shadow:0 2px 6px rgba(0,40,70,.06)}
+  .cpb{background:linear-gradient(180deg,#0a64a8,#004a80);box-shadow:0 3px 0 #003458}
+  .cpb:active{transform:translateY(2px);box-shadow:0 1px 0 #003458}
+  .tip{border-left:4px solid #f5b400;box-shadow:0 2px 6px rgba(120,90,0,.08)}
+  .nav .nx{background:linear-gradient(180deg,#43a76c,#2f7d4f);box-shadow:0 5px 0 var(--gd),0 10px 18px rgba(47,125,79,.3)}
+  .nav .nx:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+  .nav .bk,.nav .rp{box-shadow:0 4px 0 #cfd9e2}
+  .nav .bk:active,.nav .rp:active{transform:translateY(3px);box-shadow:0 1px 0 #cfd9e2}
+  .tabs button{box-shadow:0 3px 0 #cfd9e2}
+  .tabs button.on{box-shadow:0 3px 0 #003458}
+  @media(prefers-reduced-motion:reduce){.stage::before,  .bar i.cur{animation:none}}
 </style>
 </head><body>
 <div class="wrap"><div class="panel" id="app">Sandali lang po...</div></div>
@@ -146,46 +189,60 @@
 track('setup', 'View');
 const NAME = 'Kuya Kobo';
 const PLAYSTORE = 'https://play.google.com/store/apps/details?id=org.koboc.collect.android';
-const AVATAR = ['<svg viewBox="0 0 150 260" aria-hidden="true"><g transform="translate(10,0)">',
-  '<ellipse cx="60" cy="254" rx="42" ry="4" fill="rgba(0,0,0,.14)"/>',
-  '<g id="legL"><rect x="41" y="164" width="18" height="68" rx="6" fill="#3f5f86"/><path d="M50 176v52" stroke="#34506f" stroke-width="1.2"/><rect x="43" y="198" width="14" height="11" rx="2" fill="#5479a6"/><path d="M44.5 200h11M44.5 207h11" stroke="#3f5f86" stroke-width=".8" stroke-dasharray="2 1.4"/>',
-  '<rect x="38" y="226" width="21" height="26" rx="7" fill="#2d4a35"/><rect x="38" y="226" width="21" height="5" rx="2.5" fill="#3f6b4a"/><rect x="36" y="247" width="25" height="6" rx="3" fill="#1b2a20"/></g>',
-  '<g id="legR"><rect x="61" y="164" width="18" height="68" rx="6" fill="#3f5f86"/><path d="M70 176v52" stroke="#34506f" stroke-width="1.2"/><rect x="63" y="198" width="14" height="11" rx="2" fill="#5479a6"/>',
-  '<rect x="61" y="226" width="21" height="26" rx="7" fill="#2d4a35"/><rect x="61" y="226" width="21" height="5" rx="2.5" fill="#3f6b4a"/><rect x="59" y="247" width="25" height="6" rx="3" fill="#1b2a20"/></g>',
-  '<rect x="40" y="166" width="40" height="20" rx="5" fill="#3f5f86"/>',
-  '<rect x="54" y="74" width="12" height="26" rx="5" fill="#e0a975"/>',
-  '<path d="M30 110Q30 96 46 94L74 94Q90 96 90 110L92 174L28 174Z" fill="#2f7d4f"/>',
-  '<path d="M74 94Q90 96 90 110L92 174L80 174Z" fill="#256640" opacity=".55"/>',
-  '<path d="M60 108V170" stroke="#1f5c38" stroke-width="1.3"/><circle cx="60" cy="116" r="1.4" fill="#d6ecde"/><circle cx="60" cy="158" r="1.4" fill="#d6ecde"/><circle cx="60" cy="167" r="1.4" fill="#d6ecde"/>',
-  '<path d="M50 94l10 13 10-13z" fill="#f1c08e"/><path d="M45 93l15 16 15-16" stroke="#1f5c38" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
-  '<rect x="35" y="113" width="16" height="14" rx="2.5" fill="#256640" stroke="#1f5c38" stroke-width="1"/><line x1="42" y1="108" x2="42" y2="117" stroke="#e32d2d" stroke-width="2.2" stroke-linecap="round"/>',
+const AVATAR = ['<svg viewBox="0 0 150 260" aria-hidden="true"><defs>',
+  '<radialGradient id="kSkin" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0bd"/><stop offset=".5" stop-color="#f1c08e"/><stop offset="1" stop-color="#cf8f58"/></radialGradient>',
+  '<linearGradient id="kShirt" x1="0" x2="1"><stop offset="0" stop-color="#4cb176"/><stop offset=".45" stop-color="#2f7d4f"/><stop offset="1" stop-color="#1a5232"/></linearGradient>',
+  '<linearGradient id="kJean" x1="0" x2="1"><stop offset="0" stop-color="#6a90bf"/><stop offset=".55" stop-color="#3f5f86"/><stop offset="1" stop-color="#28405d"/></linearGradient>',
+  '<linearGradient id="kBoot" x1="0" x2="1"><stop offset="0" stop-color="#4f8059"/><stop offset=".55" stop-color="#2d4a35"/><stop offset="1" stop-color="#17241b"/></linearGradient>',
+  '<radialGradient id="kHat" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#f0c968"/><stop offset="1" stop-color="#b9862d"/></radialGradient>',
+  '<linearGradient id="kBrim" y2="1"><stop offset="0" stop-color="#f7d77f"/><stop offset="1" stop-color="#c4912f"/></linearGradient>',
+  '<linearGradient id="kBelt" y2="1"><stop offset="0" stop-color="#7a5232"/><stop offset="1" stop-color="#3f2715"/></linearGradient>',
+  '<radialGradient id="kGround"><stop offset="0" stop-color="rgba(0,0,0,.32)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>',
+  '<filter id="kSh" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.2" flood-color="#0b2a1a" flood-opacity=".28"/></filter>',
+  '</defs><g transform="translate(10,0)">',
+  '<ellipse cx="60" cy="253" rx="50" ry="7" fill="url(#kGround)"/>',
+  '<g filter="url(#kSh)">',
+  '<g id="legL"><rect x="41" y="164" width="18" height="68" rx="7" fill="url(#kJean)"/><path d="M45 170v56" stroke="#fff" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round"/><rect x="43" y="198" width="14" height="11" rx="2" fill="#5479a6" opacity=".8"/><path d="M44.5 200h11M44.5 207h11" stroke="#2c4766" stroke-width=".8" stroke-dasharray="2 1.4"/>',
+  '<rect x="38" y="226" width="21" height="26" rx="7" fill="url(#kBoot)"/><rect x="40" y="228" width="5" height="18" rx="2.5" fill="#fff" opacity=".15"/><rect x="36" y="247" width="25" height="6" rx="3" fill="#121c15"/></g>',
+  '<g id="legR"><rect x="61" y="164" width="18" height="68" rx="7" fill="url(#kJean)"/><path d="M65 170v56" stroke="#fff" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round"/><rect x="63" y="198" width="14" height="11" rx="2" fill="#5479a6" opacity=".8"/>',
+  '<rect x="61" y="226" width="21" height="26" rx="7" fill="url(#kBoot)"/><rect x="63" y="228" width="5" height="18" rx="2.5" fill="#fff" opacity=".15"/><rect x="59" y="247" width="25" height="6" rx="3" fill="#121c15"/></g>',
+  '<rect x="40" y="166" width="40" height="20" rx="6" fill="url(#kJean)"/>',
+  '<rect x="54" y="74" width="12" height="26" rx="5" fill="#d9a06c"/>',
+  '<path d="M30 110Q30 96 46 94L74 94Q90 96 90 110L92 174L28 174Z" fill="url(#kShirt)"/>',
+  '<path d="M35 104Q37 98 45 97L47 170L33 170Z" fill="#fff" opacity=".1"/>',
+  '<path d="M60 108V170" stroke="#174a2c" stroke-width="1.3"/><circle cx="60" cy="116" r="1.5" fill="#e3f3e8"/><circle cx="60" cy="158" r="1.5" fill="#e3f3e8"/><circle cx="60" cy="167" r="1.5" fill="#e3f3e8"/>',
+  '<path d="M50 94l10 13 10-13z" fill="#e8ad77"/><path d="M45 93l15 16 15-16" stroke="#1a5232" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+  '<rect x="35" y="113" width="16" height="14" rx="2.5" fill="#2a7148" stroke="#174a2c" stroke-width="1"/><line x1="42" y1="108" x2="42" y2="117" stroke="#e32d2d" stroke-width="2.2" stroke-linecap="round"/>',
   '<path d="M53 97L60 127L67 97" stroke="#e32d2d" stroke-width="1.6" fill="none"/>',
-  '<rect x="52" y="126" width="16" height="21" rx="2.5" fill="#fff" stroke="#ccd5de"/><rect x="52" y="126" width="16" height="5.5" rx="2" fill="#004a80"/><text x="60" y="141" font-size="6.2" font-weight="800" text-anchor="middle" fill="#004a80" font-family="Inter,Arial,sans-serif">AEW</text><rect x="55" y="143" width="10" height="1.6" rx=".8" fill="#9fb3c4"/>',
-  '<rect x="28" y="167" width="64" height="9" rx="2.5" fill="#5a3a22"/><rect x="53" y="166.5" width="14" height="10" rx="2" fill="#e3b457" stroke="#b88a2c"/><rect x="57" y="169.5" width="6" height="4" rx="1" fill="#5a3a22"/>',
-  '<circle cx="36" cy="101" r="10" fill="#2f7d4f"/><circle cx="84" cy="100" r="10" fill="#2f7d4f"/>',
-  '<g id="armL"><line x1="36" y1="101" x2="31" y2="128" stroke="#2f7d4f" stroke-width="10" stroke-linecap="round"/><ellipse cx="31" cy="128" rx="6" ry="3" fill="#3a9560"/><line x1="31" y1="128" x2="29" y2="146" stroke="#f1c08e" stroke-width="7" stroke-linecap="round"/>',
-  '<rect x="20" y="144" width="13" height="20" rx="2.5" fill="#1b2530"/><rect x="21.6" y="146.5" width="9.8" height="13" rx="1.2" fill="#5fb8ff"/><path d="M23 150h6M23 153h4" stroke="#fff" stroke-width="1" stroke-linecap="round"/><circle cx="28" cy="150" r="4.4" fill="#f1c08e"/></g>',
+  '<g transform="rotate(-4 60 136)"><rect x="52" y="126" width="16" height="21" rx="2.5" fill="#fff" stroke="#b9c6d2"/><rect x="52" y="126" width="16" height="5.5" rx="2" fill="#004a80"/><text x="60" y="141" font-size="6.2" font-weight="800" text-anchor="middle" fill="#004a80" font-family="Inter,Arial,sans-serif">AEW</text><rect x="55" y="143" width="10" height="1.6" rx=".8" fill="#9fb3c4"/><path d="M53 132l14 12" stroke="#fff" stroke-width="3" opacity=".5"/></g>',
+  '<rect x="28" y="167" width="64" height="9" rx="3" fill="url(#kBelt)"/><rect x="53" y="166.5" width="14" height="10" rx="2" fill="#e8bd5f" stroke="#a87a22"/><rect x="57" y="169.5" width="6" height="4" rx="1" fill="#4a2f1b"/><rect x="54.5" y="167.5" width="4" height="1.5" rx=".7" fill="#fff" opacity=".6"/>',
+  '<circle cx="36" cy="101" r="10" fill="#38915c"/><circle cx="84" cy="100" r="10" fill="#246640"/><circle cx="33" cy="97" r="4" fill="#fff" opacity=".14"/>',
+  '<g id="armL"><line x1="36" y1="101" x2="31" y2="128" stroke="#2f7d4f" stroke-width="10" stroke-linecap="round"/><line x1="33.5" y1="102" x2="29" y2="125" stroke="#5cc489" stroke-width="3" stroke-linecap="round" opacity=".45"/><ellipse cx="31" cy="128" rx="6" ry="3" fill="#3a9560"/><line x1="31" y1="128" x2="29" y2="146" stroke="#e8b380" stroke-width="7" stroke-linecap="round"/><line x1="29.5" y1="130" x2="28" y2="143" stroke="#ffe0bd" stroke-width="2" stroke-linecap="round" opacity=".7"/>',
+  '<rect x="20" y="144" width="13" height="20" rx="2.5" fill="#1b2530"/><rect x="21.6" y="146.5" width="9.8" height="13" rx="1.2" fill="#5fb8ff"/><path d="M22 147l8 11" stroke="#fff" stroke-width="2" opacity=".35"/><path d="M23 150h6M23 153h4" stroke="#fff" stroke-width="1" stroke-linecap="round"/><circle cx="28" cy="150" r="4.4" fill="url(#kSkin)"/></g>',
   '<g transform="translate(0,9)">',
-  '<circle cx="40.5" cy="57" r="4" fill="#e8b585"/><circle cx="79.5" cy="57" r="4" fill="#e8b585"/>',
-  '<circle cx="60" cy="54" r="20" fill="#f1c08e"/>',
-  '<ellipse cx="41" cy="49" rx="3" ry="6.5" fill="#4a2f1b"/><ellipse cx="79" cy="49" rx="3" ry="6.5" fill="#4a2f1b"/>',
-  '<circle cx="48" cy="63" r="4.2" fill="#f28b82" opacity=".35"/><circle cx="72" cy="63" r="4.2" fill="#f28b82" opacity=".35"/>',
+  '<circle cx="40.5" cy="57" r="4" fill="#d99a63"/><circle cx="79.5" cy="57" r="4" fill="#c9884f"/>',
+  '<circle cx="60" cy="54" r="20" fill="url(#kSkin)"/>',
+  '<ellipse cx="41" cy="49" rx="3" ry="6.5" fill="#4a2f1b"/><ellipse cx="79" cy="49" rx="3" ry="6.5" fill="#3a2414"/>',
+  '<circle cx="48" cy="63" r="4.4" fill="#f28b82" opacity=".4"/><circle cx="72" cy="63" r="4.4" fill="#f28b82" opacity=".4"/>',
   '<path d="M47 49q5-3.4 10 0M63 49q5-3.4 10 0" stroke="#4a2f1b" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
-  '<g id="eyes"><ellipse cx="52" cy="55.5" rx="3.6" ry="4" fill="#fff"/><ellipse cx="68" cy="55.5" rx="3.6" ry="4" fill="#fff"/>',
-  '<circle cx="52.6" cy="56" r="2.3" fill="#2b1d12"/><circle cx="68.6" cy="56" r="2.3" fill="#2b1d12"/>',
-  '<circle cx="53.4" cy="55" r=".9" fill="#fff"/><circle cx="69.4" cy="55" r=".9" fill="#fff"/></g>',
-  '<path d="M60 58q-2.4 4 1 5.2" stroke="#d79b6a" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
-  '<g id="mouth"><path d="M52.5 64Q60 75 67.5 64Q60 66 52.5 64z" fill="#7a3b1c"/><path d="M56 68.2Q60 71 64 68.2Q60 66.6 56 68.2z" fill="#e57a7a"/></g>',
-  '<ellipse cx="60" cy="37" rx="40" ry="7.5" fill="#e3b457"/><path d="M37 38Q60 6 83 38z" fill="#f0c968"/>',
-  '<path d="M43 31q17 7 34 0M40 35q20 8 40 0" stroke="#d4a447" stroke-width="1.2" fill="none"/>',
-  '<path d="M38 38q22 7 44 0" stroke="#2f7d4f" stroke-width="4.5" fill="none"/>',
-  '<ellipse cx="60" cy="37" rx="40" ry="7.5" fill="none" stroke="#c99a3c" stroke-width="1.4"/>',
+  '<g id="eyes"><ellipse cx="52" cy="55.5" rx="3.8" ry="4.3" fill="#fff"/><ellipse cx="68" cy="55.5" rx="3.8" ry="4.3" fill="#fff"/>',
+  '<circle cx="52.6" cy="56" r="2.5" fill="#3b2516"/><circle cx="68.6" cy="56" r="2.5" fill="#3b2516"/><circle cx="52.6" cy="56.3" r="1.3" fill="#120a05"/><circle cx="68.6" cy="56.3" r="1.3" fill="#120a05"/>',
+  '<circle cx="53.6" cy="54.8" r="1" fill="#fff"/><circle cx="69.6" cy="54.8" r="1" fill="#fff"/><circle cx="51.6" cy="57.4" r=".45" fill="#fff"/><circle cx="67.6" cy="57.4" r=".45" fill="#fff"/></g>',
+  '<path d="M60 58q-2.4 4 1 5.2" stroke="#c98a58" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="59" cy="60.5" r=".9" fill="#fff" opacity=".5"/>',
+  '<g id="mouth"><path d="M52.5 64Q60 75 67.5 64Q60 66 52.5 64z" fill="#6b2f14"/><path d="M56 68.2Q60 71 64 68.2Q60 66.6 56 68.2z" fill="#e57a7a"/></g>',
+  '<ellipse cx="52" cy="43" rx="7" ry="3.5" fill="#fff" opacity=".22"/>',
+  '<ellipse cx="60" cy="38" rx="40" ry="7.5" fill="#000" opacity=".12"/>',
+  '<ellipse cx="60" cy="37" rx="40" ry="7.5" fill="url(#kBrim)"/><path d="M37 38Q60 6 83 38z" fill="url(#kHat)"/>',
+  '<path d="M43 31q17 7 34 0M40 35q20 8 40 0" stroke="#c4912f" stroke-width="1.2" fill="none" opacity=".8"/>',
+  '<path d="M38 38q22 7 44 0" stroke="#2f7d4f" stroke-width="4.5" fill="none"/><path d="M39 36.5q21 6 42 0" stroke="#5cc489" stroke-width="1.2" fill="none" opacity=".6"/>',
+  '<path d="M47 24q6-6 13-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".45"/>',
+  '<ellipse cx="60" cy="37" rx="40" ry="7.5" fill="none" stroke="#a87a22" stroke-width="1.2"/>',
   '<path d="M40 43q1 17 11 25M80 43q-1 17 -11 25" stroke="#7a5a2a" stroke-width="1.3" fill="none"/>',
   '</g>',
-  '<g id="arm"><line x1="86" y1="92" x2="110" y2="92" stroke="#2f7d4f" stroke-width="11" stroke-linecap="round"/><ellipse cx="109" cy="92" rx="3.2" ry="6.2" fill="#3a9560"/>',
-  '<line x1="109" y1="92" x2="128" y2="92" stroke="#f1c08e" stroke-width="7.5" stroke-linecap="round"/>',
-  '<circle cx="131" cy="92" r="6.2" fill="#f1c08e"/><ellipse cx="133" cy="86.5" rx="2.6" ry="3.6" fill="#f1c08e"/></g>',
-  '</g></svg>'].join('');
+  '<g id="arm"><line x1="86" y1="92" x2="110" y2="92" stroke="#2a7148" stroke-width="11" stroke-linecap="round"/><line x1="88" y1="89.5" x2="108" y2="89.5" stroke="#5cc489" stroke-width="3" stroke-linecap="round" opacity=".45"/><ellipse cx="109" cy="92" rx="3.2" ry="6.2" fill="#3a9560"/>',
+  '<line x1="109" y1="92" x2="128" y2="92" stroke="#e3ab76" stroke-width="7.5" stroke-linecap="round"/><line x1="111" y1="90" x2="126" y2="90" stroke="#ffe0bd" stroke-width="2" stroke-linecap="round" opacity=".7"/>',
+  '<circle cx="131" cy="92" r="6.2" fill="url(#kSkin)"/><ellipse cx="133" cy="86.5" rx="2.6" ry="3.6" fill="url(#kSkin)"/></g>',
+  '</g></g></svg>'].join('');
 const REST = 'rotate(78deg)';
 let idleT = null;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -401,7 +458,7 @@ async function play() {
 function render() {
   run++; saveStep(); stopSpeak();
   const s = S[step], app = $('#app'); app.textContent = '';
-  const bar_ = el('div', '', 'bar'); S.forEach((x, i) => { const d = el('i', '', i <= step ? 'on' : ''); if (i < step) { d.style.cursor = 'pointer'; d.title = 'Balik dito'; d.onclick = () => { step = i; render(); window.scrollTo(0, 0); }; } bar_.append(d); });
+  const bar_ = el('div', '', 'bar'); S.forEach((x, i) => { const d = el('i', '', (i <= step ? 'on' : '') + (i === step ? ' cur' : '')); if (i < step) { d.style.cursor = 'pointer'; d.title = 'Balik dito'; d.onclick = () => { step = i; render(); window.scrollTo(0, 0); }; } bar_.append(d); });
   app.append(bar_, el('div', 'Hakbang ' + (step + 1) + ' sa ' + S.length, 'cnt'));
   const st = el('div', '', 'stage' + (s.scenes ? '' : ' solo')), ch = el('div', '', 'char ' + (s.mode || '')); ch.id = 'char'; ch.innerHTML = AVATAR; st.append(ch); walkIn(ch);
   if (s.scenes) {
