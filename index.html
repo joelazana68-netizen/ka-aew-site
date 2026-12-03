@@ -162,11 +162,19 @@
 <script src="config.js"></script><script src="app.js"></script>
 <script>
 track('index', 'View');
-getContent().then(c => {
+// Kukunin ang video settings sa Google Sheet. Kung bumagal o pumalya, config.js ang gagamitin para hindi mawala ang video.
+const waitContent = () => Promise.race([
+  (typeof getContent === 'function' ? getContent() : Promise.resolve({})).catch(() => ({})),
+  new Promise(res => setTimeout(() => res({}), 3500))
+]);
+waitContent().then(c => {
+  c = c || {};
   const off = ['NO', 'OFF', 'HIDE', 'FALSE'].indexOf(String(c.index_video_show || 'YES').trim().toUpperCase()) >= 0;
-  const src = c.index_video || K.INTRO_VIDEO || K.SALES_VIDEO;
-  const id = ytId(src);
-  if (off || !id) return;
+  if (off) return;
+  let src = c.index_video || K.INTRO_VIDEO || K.SALES_VIDEO;
+  let id = ytId(src);
+  if (!id) { src = K.INTRO_VIDEO || K.SALES_VIDEO; id = ytId(src); }   // mali ang link sa sheet: gamitin ang backup
+  if (!id) return;
   if (c.index_video_caption) $('#vcap').textContent = c.index_video_caption;
   $('#vwrap').style.display = 'block';
   const box = $('#vbox');
@@ -186,6 +194,7 @@ getContent().then(c => {
   box.onclick = play;
   box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } };
 });
+
 const MSGS = {
   invalid_input: 'Pakisuri ang pangalan at email mo.',
   too_many: 'Masyadong maraming subok. Subukan ulit mamaya.',
